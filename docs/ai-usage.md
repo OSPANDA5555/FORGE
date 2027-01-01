@@ -1,5 +1,29 @@
 # AI assistance disclosure
 
+**Krish Kumar Dey · FORGE · DevOps Engineer Intern · Assignment 1**
+
+## Personal verification completed on 1 January 2027
+
+I used ChatGPT to plan the project in phases, understand background jobs and credit handling, and prepare this disclosure. OpenAI Codex helped design and implement the application, write and run tests, troubleshoot failures, and prepare the documentation and evidence. The phase notes below detail that work.
+
+I personally checked the following in FORGE.
+
+- Docker Compose deployment and container health
+- Asynchronous job creation and worker processing
+- Credit reservation and deduction
+- Prometheus metrics and Grafana dashboards
+- Security controls and automated test results
+- Load-test reports and their documented limitations
+- GitHub Actions workflow results
+
+I take responsibility for the submitted implementation and the accuracy of this statement. My review of the reports and workflow results does not imply that I independently reran every test or reproduced every measurement.
+
+## Historical record of AI assistance
+
+The entries below describe the status at the end of each phase. References to pending student review predate my verification above.
+
+### Phase 1
+
 OpenAI Codex used the student's Phase 1 brief to inspect the empty workspace, initialize Git, design and write the application, original static illustration, tests, container files and documentation. It selected package versions through pip, executed local checks, reviewed configuration and rendered the Mermaid diagrams. Temporary verification tooling was kept outside the repository. The [report](phase-1-report.md) lists observations and gaps.
 
 The assistant produced both the implementation and its tests. These results are not independent student verification. No student sign-off is claimed. Before submission, the student should reproduce the README checks, inspect the source and diagrams, explain the decisions in their own words and record any corrections and their own observations separately.
