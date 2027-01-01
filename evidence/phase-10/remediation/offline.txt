@@ -1,0 +1,18 @@
+dependencies 2026-12-31T19:27:53.202002+00:00 src-eaa0c46e552e47ee PASS {}
+static 2026-12-31T19:27:53.607374+00:00 src-eaa0c46e552e47ee WARN {'MEDIUM': 5, 'LOW': 2}
+test_blocking_scan (test_policy.PolicyTests.test_blocking_scan) ... ok
+test_clean (test_policy.PolicyTests.test_clean) ... ok
+test_failed_regression (test_policy.PolicyTests.test_failed_regression) ... ok
+test_incomplete (test_policy.PolicyTests.test_incomplete) ... ok
+test_missing_scanner (test_policy.PolicyTests.test_missing_scanner) ... ok
+test_warning (test_policy.PolicyTests.test_warning) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.014s
+
+OK

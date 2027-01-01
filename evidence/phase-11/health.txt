@@ -1,0 +1,15 @@
+Fri Jan  1 01:51:09 UTC 2027
+alertmanager healthy
+app healthy
+db healthy
+dispatcher healthy
+exporter healthy
+grafana healthy
+journey healthy
+limits healthy
+prometheus healthy
+proxy healthy
+redis healthy
+worker healthy
+{"jobs_queued": 0, "jobs_pending": 0, "expired_leases": 0, "outbox_pending": 0, "jobs_processing": 0, "job_retries_total": 0, "jobs_failed_total": 0, "job_durations_total": 112, "jobs_completed_total": 112, "credit_releases_total": 0, "credit_settlements_total": 112, "reconciliation_candidates": 0, "job_duration_seconds_total": 6756.827428, "reconciliation_calls_total": 0, "credit_invariant_violations": 0, "credit_abandoned_reservations": 0, "outbox_oldest_event_age_seconds": 0}
+--concurrency=4

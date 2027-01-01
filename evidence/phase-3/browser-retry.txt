@@ -1,0 +1,5 @@
+POST /api/generate 202 2e038ff9-3ab1-473b-80ba-44af347729e2 PENDING 24 ms until intercepted body read
+First accepted response deliberately dropped before page received it
+POST /api/generate 202 2e038ff9-3ab1-473b-80ba-44af347729e2 PENDING 9 ms until intercepted body read
+Original key and job ID reused. Only 10 reserved.
+Terminal SUCCEEDED, balance 90. No further job requests during 6.5-second observation.

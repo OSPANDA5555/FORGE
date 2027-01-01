@@ -1,0 +1,44 @@
+GenerationJourneyFailed first and last consecutive firing samples (UTC)
+2026-12-30T17:15:56.419000+00:00 2026-12-30T17:16:36.419000+00:00
+HighGenerationFailureRate first and last consecutive firing samples (UTC)
+2026-12-30T17:12:01.419000+00:00 2026-12-30T17:12:41.419000+00:00
+2026-12-30T17:14:01.419000+00:00 2026-12-30T17:14:41.419000+00:00
+QueueBacklogGrowing first and last consecutive firing samples (UTC)
+2026-12-30T17:11:11.419000+00:00 2026-12-30T17:11:46.419000+00:00
+2026-12-30T17:13:21.419000+00:00 2026-12-30T17:13:46.419000+00:00
+WorkerUnavailable first and last consecutive firing samples (UTC)
+2026-12-30T17:11:16.419000+00:00 2026-12-30T17:11:46.419000+00:00
+2026-12-30T17:13:26.419000+00:00 2026-12-30T17:13:46.419000+00:00
+{"timestamp": "2026-12-30T17:11:18.817521+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "QueueBacklogGrowing", "state": "firing"}
+{"timestamp": "2026-12-30T17:11:18.817840+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "WorkerUnavailable", "state": "firing"}
+{"timestamp": "2026-12-30T17:11:58.818719+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "WorkerUnavailable", "state": "resolved"}
+{"timestamp": "2026-12-30T17:11:58.819401+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "QueueBacklogGrowing", "state": "resolved"}
+{"timestamp": "2026-12-30T17:12:03.813535+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "HighGenerationFailureRate", "state": "firing"}
+{"timestamp": "2026-12-30T17:12:53.862366+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "HighGenerationFailureRate", "state": "resolved"}
+{"timestamp": "2026-12-30T17:13:28.815456+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "WorkerUnavailable", "state": "firing"}
+{"timestamp": "2026-12-30T17:13:28.815976+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "QueueBacklogGrowing", "state": "firing"}
+{"timestamp": "2026-12-30T17:13:58.822289+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "WorkerUnavailable", "state": "resolved"}
+{"timestamp": "2026-12-30T17:13:58.822482+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "QueueBacklogGrowing", "state": "resolved"}
+{"timestamp": "2026-12-30T17:14:03.809458+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "HighGenerationFailureRate", "state": "firing"}
+{"timestamp": "2026-12-30T17:14:53.815977+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "HighGenerationFailureRate", "state": "resolved"}
+{"timestamp": "2026-12-30T17:15:58.801401+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "GenerationJourneyFailed", "state": "firing"}
+{"timestamp": "2026-12-30T17:16:48.805058+00:00", "level": "INFO", "service": "exporter", "event": "notification", "request_id": null, "job_id": null, "attempt": null, "alert": "GenerationJourneyFailed", "state": "resolved"}
+{"timestamp":"2026-12-30T17:10:01.574Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":2177}
+{"timestamp":"2026-12-30T17:10:23.971Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":2207}
+{"timestamp":"2026-12-30T17:10:45.385Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1413}
+{"timestamp":"2026-12-30T17:11:07.090Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1700}
+{"timestamp":"2026-12-30T17:11:28.910Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1816}
+{"timestamp":"2026-12-30T17:11:50.618Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1708}
+{"timestamp":"2026-12-30T17:12:12.593Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1972}
+{"timestamp":"2026-12-30T17:12:34.186Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1593}
+{"timestamp":"2026-12-30T17:12:56.183Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1996}
+{"timestamp":"2026-12-30T17:13:18.502Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":2316}
+{"timestamp":"2026-12-30T17:13:41.774Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":3271}
+{"timestamp":"2026-12-30T17:14:04.077Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":2300}
+{"timestamp":"2026-12-30T17:14:26.686Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":2607}
+{"timestamp":"2026-12-30T17:14:48.300Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1613}
+{"timestamp":"2026-12-30T17:15:16.996Z","service":"journey","level":"ERROR","event":"journey","stage":"submission","duration_ms":8694}
+{"timestamp":"2026-12-30T17:15:45.460Z","service":"journey","level":"ERROR","event":"journey","stage":"submission","duration_ms":8462}
+{"timestamp":"2026-12-30T17:16:15.309Z","service":"journey","level":"ERROR","event":"journey","stage":"submission","duration_ms":9843}
+{"timestamp":"2026-12-30T17:16:36.470Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1160}
+{"timestamp":"2026-12-30T17:16:58.274Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":1801}

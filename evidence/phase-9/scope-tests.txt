@@ -1,0 +1,12 @@
+test_budget (test_scope.Scope) ... ok
+test_failures_not_counted_as_blocks (test_scope.Scope) ... ok
+test_missing_event_is_not_a_pass (test_scope.Scope) ... ok
+test_only_issued_identifiers (test_scope.Scope) ... ok
+test_refuse_persistent_project (test_scope.Scope) ... ok
+test_unexpected_status_and_response (test_scope.Scope) ... ok
+test_wrong_target (test_scope.Scope) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+OK

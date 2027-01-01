@@ -1,0 +1,16 @@
+flowchart TB
+  request["Authenticated POST · idempotency key"] --> duplicate{"Key already used?"}
+  duplicate -->|"Same payload"| existing["Return original job"]
+  duplicate -->|"Changed payload"| conflict["409 conflict"]
+  duplicate -->|"New and eligible"| tx["One SQL transaction<br/>PENDING + reserve 10 + outbox"]
+  tx --> dispatch["Dispatcher publishes job ID"]
+  dispatch -->|"Publish error"| retry["Retry with backoff"] --> dispatch
+  dispatch --> broker["Redis · QUEUED on confirmation"]
+  broker --> claim{"Worker claim valid?"}
+  claim -->|"Duplicate or stale"| ignore["No new effect"]
+  claim -->|"Yes"| run["PROCESSING · leased attempt"]
+  run -->|"Success"| success["SUCCEEDED · settle once<br/>balance −10 · hold −10"]
+  run -->|"Transient"| retryjob["Retry budget and outbox"] --> dispatch
+  run -->|"Permanent or exhausted"| failure["FAILED · release hold<br/>no charge"]
+  tx -->|"Authorized waiting cancellation"| cancel["CANCELLED · release hold"]
+  run -.->|"Expired lease"| review["Operator reconciliation<br/>inspect before recovery"]

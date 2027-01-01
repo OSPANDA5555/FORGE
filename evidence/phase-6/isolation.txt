@@ -1,0 +1,19 @@
+PASS blank, placeholder, low-diversity and reused credentials rejected
+PASS app healthy, PID 1 uid 10001 networks ['database', 'edge', 'telemetry'] private 
+PASS proxy healthy, PID 1 uid 101 networks ['browser', 'edge'] published {'8080/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '8000'}]}
+PASS db healthy, PID 1 uid 70 networks ['database'] private 
+PASS exporter healthy, PID 1 uid 10001 networks ['broker', 'database', 'telemetry'] private 
+PASS prometheus healthy, PID 1 uid 65534 networks ['browser', 'telemetry'] private 
+PASS alertmanager healthy, PID 1 uid 65534 networks ['telemetry'] private 
+PASS grafana healthy, PID 1 uid 472 networks ['console', 'telemetry'] published {'3000/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '3000'}]}
+PASS journey healthy, PID 1 uid 1000 networks ['browser'] private 
+PASS worker healthy, PID 1 uid 10001 networks ['broker', 'database'] private 
+PASS dispatcher healthy, PID 1 uid 10001 networks ['broker', 'database'] private 
+PASS redis healthy, PID 1 uid 999 networks ['broker'] private 
+PASS TCP app to db 5432 reachable
+PASS TCP app to redis 6379 blocked
+PASS TCP worker to redis 6379 reachable
+PASS TCP dispatcher to db 5432 reachable
+PASS TCP worker to proxy 8080 blocked
+PASS internal readiness via application SQL role
+PASS relative browser API and no configured secret in image metadata, frontend or sampled logs

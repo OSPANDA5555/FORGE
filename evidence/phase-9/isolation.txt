@@ -1,0 +1,11 @@
+FORGE / isolated PostgreSQL regression · log completed 2026-12-31T14:48:43.705065+00:00
+Owner mock result 200, foreign and missing 404. Distinct histories, one settlement, PATCH 405.
+A and B each saw 1 profile, 1 account, 1 job, 2 ledger rows. Foreign rows 0 both ways.
+Foreign profile INSERT rejected by WITH CHECK. Account/job UPDATE denied by grants. SQLSTATE 42501.
+One physical backend PID 174 across 6 checkouts. A commit, B rollback.
+Missing and malformed context after each return: 0 rows in four tables, reserve denied 42501.
+forge_app no privileged flags, memberships, table ownership or schema CREATE. 16 prohibited operations denied 42501.
+forge_worker no privileged flags, memberships, table ownership or schema CREATE. 18 prohibited operations denied 42501.
+forge_dispatch no privileged flags, memberships, table ownership or schema CREATE. 20 prohibited operations denied 42501.
+forge_monitor no privileged flags, memberships, table ownership or schema CREATE. 20 prohibited operations denied 42501.
+============================== 74 passed in 8.20s ==============================

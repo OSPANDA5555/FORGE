@@ -1,0 +1,17 @@
+**
+!requirements*.txt
+!backend/app/*.py
+!backend/tests/*.py
+!backend/migrations/*.py
+!backend/migrations/*.mako
+!backend/migrations/versions/*.py
+!alembic.ini
+!frontend/*.html
+!frontend/*.css
+!frontend/*.js
+!worker/*.py
+!infrastructure/nginx.conf
+!monitoring/*.py
+!monitoring/*.cjs
+
+!monitoring/package*.json

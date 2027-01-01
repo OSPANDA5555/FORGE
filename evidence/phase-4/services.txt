@@ -1,0 +1,21 @@
+{
+  "previous": "src-2fc602e5c7bae1df",
+  "current": "src-b517b3751fccc402",
+  "verified": "src-b517b3751fccc402",
+  "last": {
+    "timestamp": "2026-12-29T20:57:19.902810+00:00",
+    "action": "deploy",
+    "version": "src-b517b3751fccc402",
+    "outcome": "passed",
+    "smoke": "passed"
+  },
+  "prior_verified": "src-2fc602e5c7bae1df"
+}
+SERVICE      IMAGE                                                                                         STATUS                        PORTS
+app          forge-app:src-b517b3751fccc402                                                                Up 2 minutes (healthy)        
+db           postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685    Up 5 minutes (healthy)        5432/tcp
+dispatcher   forge-queue:src-b517b3751fccc402                                                              Up 2 minutes (healthy)        
+proxy        forge-proxy:src-b517b3751fccc402                                                              Up About a minute (healthy)   127.0.0.1:8000->8080/tcp
+redis        redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   Up 5 minutes (healthy)        6379/tcp
+worker       forge-queue:src-b517b3751fccc402                                                              Up 2 minutes (healthy)
+PASS internal readiness via application SQL role

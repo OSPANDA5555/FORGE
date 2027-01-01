@@ -1,0 +1,8 @@
+2026-12-31T14:51:39.175+00:00 START forge-audit9 isolated HTTP assessment
+2026-12-31T14:51:39.906+00:00 A five jobs, sixth rejected, user attempt 13 rejected. Total 100, held 50. B accepted.
+2026-12-31T14:51:52.111+00:00 States observed ['PENDING', 'PROCESSING', 'QUEUED', 'SUCCEEDED']
+2026-12-31T14:51:52.231+00:00 PASS A jobs 5 history 11 balance 50. B jobs 1 history 3 balance 90.
+2026-12-31T14:51:52.231+00:00 PASS both own results 200, foreign details 404, owner selectors 422, internal paths 404
+2026-12-31T14:51:56.201+00:00 Burst responses 155 HTTP 429 30
+2026-12-31T14:52:10.871+00:00 PASS read cooldown and window recovery, unchanged final credits
+2026-12-31T14:52:10.871+00:00 PASS 258 HTTP requests

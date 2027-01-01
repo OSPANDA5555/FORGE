@@ -1,0 +1,19 @@
+Cross-user GET returned 404
+Balance {'balance': 100, 'reserved': 10, 'available': 90}
+Publisher crash after send, claim expiry advanced, published twice
+Balance {'balance': 90, 'reserved': 0, 'available': 90}
+Balance {'balance': 90, 'reserved': 30, 'available': 60}
+Balance {'balance': 80, 'reserved': 0, 'available': 80}
+Permanent and exhausted failures each released 10 credits
+Worker killed during PROCESSING
+Balance {'balance': 80, 'reserved': 10, 'available': 70}
+Balance {'balance': 70, 'reserved': 0, 'available': 70}
+Balance {'balance': 70, 'reserved': 10, 'available': 60}
+Redis restarted, waiting for durable retry
+Balance {'balance': 60, 'reserved': 0, 'available': 60}
+Balance {'balance': 60, 'reserved': 0, 'available': 60}
+PASS constraints | three account bounds, state, request key, ledger FK, one outcome
+PASS monitor detected inconsistent fixture in all three counters
+Balance {'balance': 60, 'reserved': 10, 'available': 50}
+Inconsistent terminal test fixture flagged for manual review, no guessed refund
+PASS distributed checks, 4 settlements, 3 releases plus one deliberately inconsistent fixture. No test tokens or service secrets in logs.

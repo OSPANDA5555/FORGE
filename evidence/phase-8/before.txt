@@ -1,0 +1,8 @@
+Thu Dec 31 14:01:56 UTC 2026
+    client_max_body_size 32k;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        location /api/ { proxy_pass $origin; }
+============================== 69 passed in 5.62s ==============================
+PASS distributed checks, 4 settlements, 3 releases plus one deliberately inconsistent fixture. No test tokens or service secrets in logs.
+PASS same origin, served assets match source, sampled exposure checks
+12 CONCURRENT RESERVATIONS | 10 COMMITTED | 2 REJECTED | RESERVED 100 AVAILABLE 0

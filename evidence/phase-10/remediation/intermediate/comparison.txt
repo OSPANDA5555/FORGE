@@ -1,0 +1,28 @@
+2026-12-31T19:20:24.378068+00:00 src-c9702eeab63d051b BLOCK {'LOW': 288, 'HIGH': 216, 'MEDIUM': 448, 'UNKNOWN': 92}
+forge-check-api 261 observations {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+forge-check-queue 261 observations {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+forge-check-proxy 0 observations {}
+forge-check-migrate 261 observations {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+forge-check-exporter 261 observations {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+forge-check-journey 0 observations {}
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-31 07:08:14.143578721 +0000 UTC
+  NextUpdate: 2027-01-01 07:08:14.1435781 +0000 UTC
+  DownloadedAt: 2026-12-31 15:14:53.510758 +0000 UTC
+
+2026-12-31T19:38:09.958258+00:00 src-eaa0c46e552e47ee BLOCK {'HIGH': 4, 'MEDIUM': 4, 'LOW': 4}
+forge-check-api 3 observations {'HIGH': 1, 'MEDIUM': 1, 'LOW': 1}
+forge-check-queue 3 observations {'HIGH': 1, 'MEDIUM': 1, 'LOW': 1}
+forge-check-proxy 0 observations {}
+forge-check-migrate 3 observations {'HIGH': 1, 'MEDIUM': 1, 'LOW': 1}
+forge-check-exporter 3 observations {'HIGH': 1, 'MEDIUM': 1, 'LOW': 1}
+forge-check-journey 0 observations {}
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-31 07:08:14.143578721 +0000 UTC
+  NextUpdate: 2027-01-01 07:08:14.1435781 +0000 UTC
+  DownloadedAt: 2026-12-31 15:14:53.510758 +0000 UTC
+

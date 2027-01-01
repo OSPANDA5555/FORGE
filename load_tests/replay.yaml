@@ -1,0 +1,4 @@
+services:
+  worker:
+    volumes: ["./load_tests/replay.py:/forge/replay.py:ro"]
+    command: ["celery", "-A", "replay:celery", "worker", "--loglevel=WARNING", "--concurrency=${WORKER_CONCURRENCY}", "--without-gossip", "--without-mingle"]

@@ -1,0 +1,11 @@
+PASS restored balances, reservations and ledger totals. Violations 0
+deploy src-7044a55357668e59 project forge
+PASS migration 0004
+PASS internal readiness via application SQL role
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+PASS auth, initial credits 100, POST /api/generate 202, foreign GET 404 1e6f282b-24e3-4950-a827-b2eb6bbf464a
+Job PENDING 0.02 seconds
+Job PROCESSING 2.03 seconds
+Job SUCCEEDED 84.7 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+{"timestamp": "2026-12-31T08:50:27.768097+00:00", "action": "deploy", "version": "src-7044a55357668e59", "outcome": "passed", "smoke": "passed"}

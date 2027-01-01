@@ -1,0 +1,19 @@
+============================== 74 passed in 8.20s ==============================
+PASS distributed checks, 4 settlements, 3 releases plus one deliberately inconsistent fixture. No test tokens or service secrets in logs.
+2026-12-31T14:51:02.586962+00:00 PASS sanitized logs and rejection classifications
+PASS one settlement, 90 total, 0 reserved, 90 available
+PASS relative browser API and no configured secret in image metadata, frontend or sampled logs
+PASS 39 live PromQL queries, metric redaction and seven healthy rules
+PASS same origin, served assets match source, sampled exposure checks
+PASS one settlement, 90 total, 0 reserved, 90 available
+PASS 39 live PromQL queries, metric redaction and seven healthy rules
+2026-12-31T14:52:02.121+00:00 detection 54.18 seconds from switch start, /health 200
+2026-12-31T14:52:52.283+00:00 PASS restored normal service, zero active alerts and zero invariant violations
+PASS 39 live PromQL queries, metric redaction and seven healthy rules
+PASS prior image IDs and database schema 0004
+PASS one settlement, 90 total, 0 reserved, 90 available
+PASS rollback to src-d07ffb30288d3cf3
+PASS redis restarted
+readiness 503 liveness 200
+PASS db restarted
+PASS persistent records 6|560|0|8|22|8

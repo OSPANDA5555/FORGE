@@ -1,0 +1,12 @@
+2027-01-01T09:01:37.152+00:00 baseline journey OK
+2027-01-01T09:01:37.156+00:00 journey_success series 1
+2027-01-01T09:01:37.159+00:00 worker_heartbeat_age_seconds series 1
+2027-01-01T09:01:37.162+00:00 queue_depth series 1
+2027-01-01T09:01:37.164+00:00 jobs_failed_total series 1
+2027-01-01T09:01:37.166+00:00 security_events_total series 8
+2027-01-01T09:01:37.167+00:00 injected incorrect generation URL
+2027-01-01T09:01:38.175+00:00 fault served localhost:8000/api
+2027-01-01T09:02:03.307+00:00 journey failure 26.141 seconds since injection
+2027-01-01T09:02:41.560+00:00 GenerationJourneyFailed firing 64.383 seconds since injection liveness ok
+2027-01-01T09:02:53.565+00:00 restored asset
+http.client.RemoteDisconnected: Remote end closed connection without response

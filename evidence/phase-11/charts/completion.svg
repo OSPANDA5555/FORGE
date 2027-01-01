@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" font-family="Arial,sans-serif">
+<rect width="1040" height="490" fill="#f9fbfc"/>
+<text x="38" y="43" font-size="25" fill="#1c364b" text-anchor="start">Completed jobs</text>
+<text x="38" y="72" font-size="15" fill="#1c364b" text-anchor="start">Cumulative PostgreSQL successes · points joined at actual completion times</text>
+<text x="715" y="44" font-size="16" fill="#166491" text-anchor="start">C · baseline</text>
+<text x="858" y="44" font-size="16" fill="#c05218" text-anchor="start">D · comparison</text>
+<path d="M96 410H995" stroke="#cad7df"/>
+<text x="81" y="415" font-size="15" fill="#1c364b" text-anchor="end">0.0</text>
+<text x="96.0" y="438" font-size="15" fill="#1c364b" text-anchor="middle">0.0</text>
+<path d="M96 349H995" stroke="#cad7df"/>
+<text x="81" y="354" font-size="15" fill="#1c364b" text-anchor="end">10.0</text>
+<text x="275.8" y="438" font-size="15" fill="#1c364b" text-anchor="middle">5.1</text>
+<path d="M96 288H995" stroke="#cad7df"/>
+<text x="81" y="293" font-size="15" fill="#1c364b" text-anchor="end">20.0</text>
+<text x="455.6" y="438" font-size="15" fill="#1c364b" text-anchor="middle">10.1</text>
+<path d="M96 227H995" stroke="#cad7df"/>
+<text x="81" y="232" font-size="15" fill="#1c364b" text-anchor="end">30.0</text>
+<text x="635.4000000000001" y="438" font-size="15" fill="#1c364b" text-anchor="middle">15.2</text>
+<path d="M96 166H995" stroke="#cad7df"/>
+<text x="81" y="171" font-size="15" fill="#1c364b" text-anchor="end">40.0</text>
+<text x="815.2" y="438" font-size="15" fill="#1c364b" text-anchor="middle">20.2</text>
+<path d="M96 105H995" stroke="#cad7df"/>
+<text x="81" y="110" font-size="15" fill="#1c364b" text-anchor="end">50.0</text>
+<text x="995.0" y="438" font-size="15" fill="#1c364b" text-anchor="middle">25.3</text>
+<polyline points="96.00,410.00 117.53,403.90 124.70,397.80 167.46,391.70 168.02,385.60 206.58,379.50 209.59,373.40 239.27,367.30 254.64,361.20 272.50,355.10 276.60,349.00 305.68,342.90 305.72,336.80 329.45,330.70 354.37,324.60 356.70,318.50 380.44,312.40 384.64,306.30 420.20,300.20 437.45,294.10 444.54,288.00 476.66,281.90 481.98,275.80 501.59,269.70 508.69,263.60 550.83,257.50 552.60,251.40 572.20,245.30 584.65,239.20 591.78,233.10 608.98,227.00 636.29,220.90 641.62,214.80 683.19,208.70 692.05,202.60 706.93,196.50 731.33,190.40 743.66,184.30 763.84,178.20 766.58,172.10 804.56,166.00 811.30,159.90 844.31,153.80 846.90,147.70 865.08,141.60 895.54,135.50 898.30,129.40 932.92,123.30 942.20,117.20 965.55,111.10 995.00,105.00" fill="none" stroke="#166491" stroke-width="2.6"/>
+<polyline points="96.00,410.00 116.51,403.90 123.64,397.80 140.85,391.70 147.38,385.60 158.65,379.50 162.23,373.40 177.05,367.30 184.19,361.20 188.91,355.10 191.90,349.00 210.28,342.90 213.27,336.80 215.64,330.70 235.20,324.60 239.38,318.50 239.94,312.40 243.53,306.30 264.26,300.20 274.95,294.10 288.03,288.00 292.18,281.90 296.30,275.80 299.87,269.70 314.73,263.60 321.24,257.50 340.21,251.40 340.82,245.30 341.42,239.20 346.77,233.10 364.55,227.00 374.05,220.90 385.32,214.80 393.64,208.70 397.79,202.60 414.99,196.50 417.97,190.40 432.79,184.30 435.16,178.20 436.94,172.10 465.44,166.00 470.77,159.90 472.54,153.80 474.91,147.70 486.21,141.60 505.78,135.50 512.29,129.40 519.41,123.30 530.12,117.20 538.43,111.10 565.11,105.00" fill="none" stroke="#c05218" stroke-width="2.6"/>
+<text x="540" y="470" font-size="15" fill="#1c364b" text-anchor="middle">Minutes since Locust start</text>
+</svg>

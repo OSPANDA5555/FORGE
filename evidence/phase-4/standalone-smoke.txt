@@ -1,0 +1,7 @@
+PASS internal readiness via application SQL role
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+PASS auth, initial credits 100, POST /api/generate 202, foreign GET 404 2112ecf2-c600-424b-aa3c-108e06aced85
+Job PENDING 0.03 seconds
+Job PROCESSING 2.04 seconds
+Job SUCCEEDED 32.27 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available

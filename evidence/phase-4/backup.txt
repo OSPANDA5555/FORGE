@@ -1,0 +1,17 @@
+Isolated scratch database restore_61cdfcf912c2515cc85f
+users 5
+accounts 5
+jobs 2
+ledger 9
+outbox 2
+PASS restored balances, reservations and ledger totals. Violations 0
+Removed only scratch database restore_61cdfcf912c2515cc85f
+
+Isolated scratch database restore_179a58a9a078f235855e
+users 10
+accounts 10
+jobs 4
+ledger 18
+outbox 4
+PASS restored balances, reservations and ledger totals. Violations 0
+Removed only scratch database restore_179a58a9a078f235855e

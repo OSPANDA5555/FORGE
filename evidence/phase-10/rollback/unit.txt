@@ -1,0 +1,20 @@
+test_blocking_scan (test_policy.PolicyTests.test_blocking_scan) ... ok
+test_clean (test_policy.PolicyTests.test_clean) ... ok
+test_failed_regression (test_policy.PolicyTests.test_failed_regression) ... ok
+test_incomplete (test_policy.PolicyTests.test_incomplete) ... ok
+test_missing_scanner (test_policy.PolicyTests.test_missing_scanner) ... ok
+test_warning (test_policy.PolicyTests.test_warning) ... ok
+test_bad_archive_rejected_before_docker (test_rollback.RollbackTests.test_bad_archive_rejected_before_docker) ... ok
+test_changed_compose_rejected (test_rollback.RollbackTests.test_changed_compose_rejected) ... ok
+test_changed_rules_rejected (test_rollback.RollbackTests.test_changed_rules_rejected) ... ok
+test_failed_candidate_never_authorizes_rollback (test_rollback.RollbackTests.test_failed_candidate_never_authorizes_rollback) ... ok
+test_preflight_failure_does_not_switch (test_rollback.RollbackTests.test_preflight_failure_does_not_switch) ... ok
+test_recovery_failure_does_not_recurse (test_rollback.RollbackTests.test_recovery_failure_does_not_recurse) ... ok
+test_retagged_runtime_rejected_without_overwrite (test_rollback.RollbackTests.test_retagged_runtime_rejected_without_overwrite) ... ok
+test_schema_mismatch_rejected (test_rollback.RollbackTests.test_schema_mismatch_rejected) ... ok
+test_startup_failure_restores_baseline_and_still_raises (test_rollback.RollbackTests.test_startup_failure_restores_baseline_and_still_raises) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.103s
+
+OK

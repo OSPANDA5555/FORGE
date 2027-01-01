@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" font-family="Arial,sans-serif">
+<rect width="1040" height="490" fill="#f9fbfc"/>
+<text x="38" y="43" font-size="25" fill="#1c364b" text-anchor="start">API request rate</text>
+<text x="38" y="72" font-size="15" fill="#1c364b" text-anchor="start">Client responses per second · 30 s windows at bin start, final window prorated</text>
+<text x="715" y="44" font-size="16" fill="#166491" text-anchor="start">C · baseline</text>
+<text x="858" y="44" font-size="16" fill="#c05218" text-anchor="start">D · comparison</text>
+<path d="M96 410H995" stroke="#cad7df"/>
+<text x="81" y="415" font-size="15" fill="#1c364b" text-anchor="end">0.0</text>
+<text x="96.0" y="438" font-size="15" fill="#1c364b" text-anchor="middle">0.0</text>
+<path d="M96 349H995" stroke="#cad7df"/>
+<text x="81" y="354" font-size="15" fill="#1c364b" text-anchor="end">2.3</text>
+<text x="275.8" y="438" font-size="15" fill="#1c364b" text-anchor="middle">5.0</text>
+<path d="M96 288H995" stroke="#cad7df"/>
+<text x="81" y="293" font-size="15" fill="#1c364b" text-anchor="end">4.7</text>
+<text x="455.6" y="438" font-size="15" fill="#1c364b" text-anchor="middle">10.0</text>
+<path d="M96 227H995" stroke="#cad7df"/>
+<text x="81" y="232" font-size="15" fill="#1c364b" text-anchor="end">7.0</text>
+<text x="635.4000000000001" y="438" font-size="15" fill="#1c364b" text-anchor="middle">15.0</text>
+<path d="M96 166H995" stroke="#cad7df"/>
+<text x="81" y="171" font-size="15" fill="#1c364b" text-anchor="end">9.3</text>
+<text x="815.2" y="438" font-size="15" fill="#1c364b" text-anchor="middle">20.0</text>
+<path d="M96 105H995" stroke="#cad7df"/>
+<text x="81" y="110" font-size="15" fill="#1c364b" text-anchor="end">11.6</text>
+<text x="995.0" y="438" font-size="15" fill="#1c364b" text-anchor="middle">25.0</text>
+<polyline points="96.00,169.67 113.98,150.44 131.96,158.31 149.94,158.31 167.92,169.67 185.90,188.02 203.88,173.17 221.86,179.28 239.84,181.91 257.82,189.77 275.80,195.89 293.78,204.63 311.76,210.74 329.74,213.37 347.72,216.86 365.70,226.48 383.68,238.71 401.66,236.96 419.64,238.71 437.62,245.70 455.60,259.68 473.58,264.93 491.56,250.07 509.54,264.05 527.52,273.67 545.50,275.42 563.48,283.28 581.46,290.27 599.44,299.01 617.42,305.13 635.40,306.88 653.38,317.36 671.36,315.62 689.34,322.61 707.32,327.85 725.30,331.35 743.28,338.34 761.26,342.71 779.24,353.19 797.22,351.45 815.20,360.19 833.18,362.81 851.16,368.93 869.14,375.92 887.12,378.54 905.10,385.53 923.08,389.03 941.06,390.77 959.04,399.51 977.02,403.01 995.00,403.33" fill="none" stroke="#166491" stroke-width="2.6"/>
+<polyline points="96.00,105.00 113.98,151.32 131.96,158.31 149.94,173.17 167.92,181.03 185.90,196.76 203.88,202.88 221.86,215.11 239.84,229.97 257.82,238.71 275.80,252.69 293.78,258.81 311.76,270.17 329.74,276.29 347.72,298.14 365.70,302.51 383.68,312.12 401.66,327.85 419.64,332.22 437.62,345.33 455.60,352.32 473.58,364.56 491.56,378.54 509.54,376.79 527.52,394.27 545.50,404.76 563.48,402.64" fill="none" stroke="#c05218" stroke-width="2.6"/>
+<text x="540" y="470" font-size="15" fill="#1c364b" text-anchor="middle">Minutes since Locust start</text>
+</svg>

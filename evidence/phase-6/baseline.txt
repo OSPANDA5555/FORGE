@@ -1,0 +1,7 @@
+0003 (head)
+collecting ... collected 55 items
+============================== 55 passed in 5.14s ==============================
+PASS distributed checks, 4 settlements, 3 releases plus one deliberately inconsistent fixture. No test tokens or service secrets in logs.
+PASS 31 live PromQL queries, metric redaction and seven healthy rules
+Job SUCCEEDED 70.67 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available

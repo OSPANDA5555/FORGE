@@ -1,0 +1,8 @@
+(datetime.datetime(2026, 12, 31, 8, 52, 32, 453724, tzinfo=datetime.timezone.utc), 'forge_app', 'forge')
+accounts balance UPDATE False
+accounts reserved UPDATE False
+ledger kind INSERT False
+jobs status UPDATE False
+jobs result_ref INSERT False
+jobs lease_id SELECT False
+outbox job_id INSERT False

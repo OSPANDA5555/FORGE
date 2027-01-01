@@ -1,0 +1,83 @@
+{
+  "release": "src-b21a9d5bdb1ce948",
+  "services": {
+    "alertmanager": {
+      "status": "healthy",
+      "id": "sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36",
+      "restarts": 0,
+      "verified": "Compose digest verified"
+    },
+    "app": {
+      "status": "healthy",
+      "id": "sha256:fadfea40cb757ec95f579f5fd6e7edfd7b744855e8e14e952aa7533811763f71",
+      "restarts": 0,
+      "verified": "scan ID verified"
+    },
+    "db": {
+      "status": "healthy",
+      "id": "sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+      "restarts": 0,
+      "verified": "Compose digest verified"
+    },
+    "dispatcher": {
+      "status": "healthy",
+      "id": "sha256:81472115b938c0c4223b29113f81eae2c13f0c958251056ebcfd175ae3de88a2",
+      "restarts": 0,
+      "verified": "scan ID verified"
+    },
+    "exporter": {
+      "status": "healthy",
+      "id": "sha256:8b1d56ef96590a41b78a4499b3122888b35fe7630b69a180d858c1d2da775ef2",
+      "restarts": 0,
+      "verified": "scan ID verified"
+    },
+    "grafana": {
+      "status": "healthy",
+      "id": "sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+      "restarts": 0,
+      "verified": "Compose digest verified"
+    },
+    "journey": {
+      "status": "healthy",
+      "id": "sha256:01bc2e7bf1fb1dc4c7d6e38c1e3f42c898b73f58e095c89235c4e30bbcac164b",
+      "restarts": 0,
+      "verified": "scan ID verified"
+    },
+    "limits": {
+      "status": "healthy",
+      "id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "restarts": 0,
+      "verified": "Compose digest verified"
+    },
+    "migrate": {
+      "status": "completed (0)",
+      "id": "sha256:a3b547e6cc670bec86f2bcdd94422a128b8c64f6934a0a19075ca0839872df6b",
+      "restarts": 0,
+      "verified": "scan ID verified"
+    },
+    "prometheus": {
+      "status": "healthy",
+      "id": "sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9",
+      "restarts": 0,
+      "verified": "Compose digest verified"
+    },
+    "proxy": {
+      "status": "healthy",
+      "id": "sha256:492a7621ce727e0812a4385c6400828392808f7864c57cda6d7c7b0e8f1fedec",
+      "restarts": 0,
+      "verified": "scan ID verified"
+    },
+    "redis": {
+      "status": "healthy",
+      "id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "restarts": 0,
+      "verified": "Compose digest verified"
+    },
+    "worker": {
+      "status": "healthy",
+      "id": "sha256:81472115b938c0c4223b29113f81eae2c13f0c958251056ebcfd175ae3de88a2",
+      "restarts": 0,
+      "verified": "scan ID verified"
+    }
+  }
+}

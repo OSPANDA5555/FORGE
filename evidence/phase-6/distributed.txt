@@ -1,0 +1,13 @@
+Isolated test stack ready, 3-second simulation mode
+Cross-user GET returned 404
+Publisher crash after send, claim expiry advanced, published twice
+f458bb4a-d99a-4531-9b62-f567fdbe3643 SUCCEEDED attempts 1 None
+dca54617-f4ea-4450-8cf1-896425d95242 FAILED attempts 1 Simulation failed
+e64fbe57-39f6-4ffa-8abe-46cd3ccaed36 SUCCEEDED attempts 2 None
+64f7efce-7dc3-4900-badf-158288b195e1 FAILED attempts 3 Simulation retry limit reached
+Permanent and exhausted failures each released 10 credits
+Old lease completion rejected as STALE
+03e35dad-a560-41d6-a448-daf8b7df4de0 SUCCEEDED attempts 2 None
+6bacc450-29ea-42b5-a377-d76694b1b377 SUCCEEDED attempts 1 None
+Inconsistent terminal test fixture flagged for manual review, no guessed refund
+PASS distributed checks, 4 settlements, 3 releases plus one deliberately inconsistent fixture. No test tokens or service secrets in logs.

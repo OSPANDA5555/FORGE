@@ -1,0 +1,27 @@
+2026-12-30T17:12:55.648+00:00 A HTTP 202 counter 42.0 to 43.0 completed 3.0 to 4.0
+2026-12-30T17:12:58.327+00:00 C worker stopped
+2026-12-30T17:13:00.781+00:00 D queued four controlled failures depth 4.0
+2026-12-30T17:13:28.990+00:00 WorkerUnavailable FIRING observed by 1s polling
+2026-12-30T17:13:28.991+00:00 QueueBacklogGrowing FIRING observed by 1s polling
+2026-12-30T17:13:28.993+00:00 heartbeat age 28.86979031562805
+2026-12-30T17:13:45.147+00:00 worker restarted
+2026-12-30T17:13:54.199+00:00 WorkerUnavailable INACTIVE observed by 1s polling
+2026-12-30T17:13:54.201+00:00 QueueBacklogGrowing INACTIVE observed by 1s polling
+2026-12-30T17:14:04.279+00:00 HighGenerationFailureRate FIRING observed by 1s polling
+2026-12-30T17:14:04.308+00:00 B failed total 4.0 to 8.0 released 8.0 depth 0.0
+{"timestamp": "2026-12-30T17:12:58.338991+00:00", "level": "INFO", "service": "api", "event": "job_submitted", "request_id": "8ad88291-0321-42d5-8b8f-8b96bba227a1", "job_id": "ba5895d4-0418-4a75-9a0f-79436ef583b6", "attempt": null}
+{"timestamp": "2026-12-30T17:12:58.339042+00:00", "level": "INFO", "service": "api", "event": "credits_reserved", "request_id": "8ad88291-0321-42d5-8b8f-8b96bba227a1", "job_id": "ba5895d4-0418-4a75-9a0f-79436ef583b6", "attempt": null, "credits": 10}
+{"timestamp": "2026-12-30T17:12:58.562029+00:00", "level": "INFO", "service": "dispatcher", "event": "published", "request_id": "8ad88291-0321-42d5-8b8f-8b96bba227a1", "job_id": "ba5895d4-0418-4a75-9a0f-79436ef583b6", "attempt": 1}
+{"timestamp": "2026-12-30T17:13:45.990934+00:00", "level": "INFO", "service": "worker", "event": "started", "request_id": "8ad88291-0321-42d5-8b8f-8b96bba227a1", "job_id": "ba5895d4-0418-4a75-9a0f-79436ef583b6", "attempt": 1}
+{"timestamp": "2026-12-30T17:13:45.995897+00:00", "level": "INFO", "service": "worker", "event": "failed", "request_id": "8ad88291-0321-42d5-8b8f-8b96bba227a1", "job_id": "ba5895d4-0418-4a75-9a0f-79436ef583b6", "attempt": 1, "duration_ms": 5}
+{"timestamp": "2026-12-30T17:13:45.995935+00:00", "level": "INFO", "service": "worker", "event": "credits_released", "request_id": "8ad88291-0321-42d5-8b8f-8b96bba227a1", "job_id": "ba5895d4-0418-4a75-9a0f-79436ef583b6", "attempt": 1}
+2026-12-30T17:14:49.221+00:00 HighGenerationFailureRate INACTIVE observed by 1s polling
+2026-12-30T17:14:50.517+00:00 E starting incorrect generation URL release incident-723abe120e
+2026-12-30T17:14:56.341+00:00 bad JS confirmed, /health 200
+2026-12-30T17:15:17.486+00:00 first observed journey failure 26.97 seconds
+2026-12-30T17:15:58.841+00:00 GenerationJourneyFailed FIRING observed by 1s polling
+2026-12-30T17:15:58.844+00:00 detection 68.33 seconds from switch start, /health 200
+2026-12-30T17:16:20.794+00:00 restored src-975050845ea92fe0
+2026-12-30T17:16:44.000+00:00 GenerationJourneyFailed INACTIVE observed by 1s polling
+2026-12-30T17:16:44.001+00:00 verified original JavaScript and tracked browser request
+2026-12-30T17:16:44.004+00:00 PASS restored normal service, zero active alerts and zero invariant violations

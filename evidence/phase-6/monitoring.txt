@@ -1,0 +1,47 @@
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/alerts.yml
+  SUCCESS: 7 rules found
+Checking '/etc/alertmanager/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 1 receivers
+ - 0 templates
+PASS restricted public routes, Grafana anonymous denial, authenticated dashboard matches source
+UP ['alertmanager', 'api', 'journey', 'state']
+PASS Target availability 100 * sum(up) / 4 finite samples 116
+PASS Studio journey 100 * forge_journey_success and (time() - forge_journey_last_check_seconds < 60) finite samples 115
+PASS Waiting in Redis forge_queue_depth finite samples 110
+PASS Credit integrity violations forge_credit_invariant_violations finite samples 110
+PASS API traffic · requests per second sum(rate(forge_http_requests_total{route!="/ready"}[1m])) finite samples 115
+PASS HTTP server errors 100 * (sum(rate(forge_http_requests_total{route!="/ready",status=~"5.."}[1m])) or 0 * sum(rate(forge_http_requests_total{route!="/ready"}[1m]))) / (sum(rate(forge_http_requests_total{route!="/ready"}[1m])) > 0) finite samples 115
+PASS API latency · time to headers histogram_quantile(0.50, sum by (le) (rate(forge_http_request_duration_seconds_bucket{route!="/ready"}[1m]))) finite samples 115
+PASS API latency · time to headers histogram_quantile(0.95, sum by (le) (rate(forge_http_request_duration_seconds_bucket{route!="/ready"}[1m]))) finite samples 115
+PASS API latency · time to headers histogram_quantile(0.99, sum by (le) (rate(forge_http_request_duration_seconds_bucket{route!="/ready"}[1m]))) finite samples 115
+PASS Generation submission success 100 * sum(rate(forge_generation_submissions_total{result="accepted"}[1m])) / (sum(rate(forge_generation_submissions_total[1m])) > 0) finite samples 112
+PASS Terminal jobs per minute 60 * rate(forge_jobs_completed_total[1m]) finite samples 114
+PASS Terminal jobs per minute 60 * rate(forge_jobs_failed_total[1m]) finite samples 114
+PASS Job failure rate 100 * rate(forge_jobs_failed_total[1m]) / ((rate(forge_jobs_completed_total[1m]) + rate(forge_jobs_failed_total[1m])) > 0) finite samples 13
+PASS Queue depth · ready messages forge_queue_depth finite samples 110
+PASS Active and waiting jobs forge_jobs_processing finite samples 110
+PASS Active and waiting jobs forge_jobs_queued finite samples 110
+PASS Active and waiting jobs forge_jobs_pending finite samples 110
+PASS Worker and dispatcher · heartbeat age forge_worker_heartbeat_age_seconds finite samples 110
+PASS Worker and dispatcher · heartbeat age forge_dispatcher_heartbeat_age_seconds finite samples 110
+PASS Job duration · mean including retries rate(forge_job_duration_seconds_total[1m]) / (rate(forge_job_durations_total[1m]) > 0) finite samples 13
+PASS Outbox backlog forge_outbox_pending finite samples 110
+PASS Reconciliation activity forge_reconciliation_candidates finite samples 110
+PASS Reconciliation activity 60 * rate(forge_reconciliation_calls_total[1m]) finite samples 114
+PASS Reconciliation activity forge_expired_leases finite samples 110
+PASS Credit integrity · ledger checks forge_credit_invariant_violations finite samples 110
+PASS Credit integrity · ledger checks forge_credit_abandoned_reservations finite samples 110
+PASS Journey checks per minute 60 * rate(forge_journey_checks_total{result="success"}[1m]) finite samples 114
+PASS Journey checks per minute 60 * rate(forge_journey_checks_total{result="failure"}[1m]) finite samples 114
+PASS Credit effects per minute 60 * rate(forge_credit_settlements_total[1m]) finite samples 114
+PASS Credit effects per minute 60 * rate(forge_credit_releases_total[1m]) finite samples 114
+PASS Credit effects per minute 60 * rate(forge_credit_reservation_failures_total[1m]) finite samples 115
+PASS 31 live PromQL queries, metric redaction and seven healthy rules

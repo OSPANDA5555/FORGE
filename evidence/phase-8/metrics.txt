@@ -1,0 +1,8 @@
+2026-12-31T14:06:49.161942+00:00 forge_security_events_total{reason="edge_rate"} 13.0
+2026-12-31T14:06:49.162064+00:00 forge_security_events_total{reason="user_rate"} 1.0
+2026-12-31T14:06:49.162128+00:00 forge_security_events_total{reason="quota"} 1.0
+2026-12-31T14:06:49.162188+00:00 forge_security_events_total{reason="limit_unavailable"} 1.0
+2026-12-31T14:06:49.162246+00:00 forge_security_events_total{reason="waf_block"} 2.0
+2026-12-31T14:06:49.162302+00:00 forge_security_events_total{reason="hidden_or_missing"} 1.0
+2026-12-31T14:06:49.162356+00:00 forge_security_events_total{reason="authentication"} 21.0
+2026-12-31T14:06:49.162373+00:00 PASS sanitized logs and rejection classifications

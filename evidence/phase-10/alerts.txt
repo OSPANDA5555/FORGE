@@ -1,0 +1,23 @@
+Thu Dec 31 15:29:53 UTC 2026
+1.7.12
+PASS .github/workflows/devsecops.yml
+promtool, version 3.13.7 (branch: HEAD, revision: 8d4afb1da02452495817b84b30206c3ef13415e2)
+      - alert: RepeatedAuthorizationFailures
+        expr: sum(increase(forge_security_events_total{reason=~"authorization|hidden_or_missing"}[1m])) >= 6
+        for: 15s
+        labels: {severity: warning}
+        annotations:
+          summary: Repeated forbidden or concealed job responses
+          runbook: docs/runbooks/security-incident-response.md#access
+      - alert: AbnormalAPIRequestVolume
+        expr: sum(increase(forge_security_events_total{reason=~"edge_rate|user_rate"}[1m])) >= 20
+        for: 15s
+        labels: {severity: warning}
+        annotations:
+          summary: Elevated edge or account rate rejections
+          runbook: docs/runbooks/security-incident-response.md#volume
+Checking alerts.yml
+  SUCCESS: 9 rules found
+
+  SUCCESS
+

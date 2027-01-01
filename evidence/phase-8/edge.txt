@@ -1,0 +1,61 @@
+2026-12-31T14:06:09.714638+00:00 Nginx config OK | API inspection active | local disposable stack
+2026-12-31T14:06:10.222767+00:00 Two synthetic registrations and logins 200
+2026-12-31T14:06:10.288643+00:00 5 valid prompts 202 | 8 polls 200 | foreign detail 404
+2026-12-31T14:06:10.306193+00:00 Sixth active job 429 | replay 202 | jobs 5 held 50
+2026-12-31T14:06:10.327388+00:00 User attempt 13 rejected 429
+2026-12-31T14:06:10.331496+00:00 Authentication required 401 | inert markup rejected 403
+2026-12-31T14:06:10.348345+00:00 14 invalid forms, varying forwarded identity headers [422, 422, 422, 422, 422, 422, 422, 422, 429, 429, 429, 429, 429, 429]
+2026-12-31T14:06:12.453485+00:00 Retry-After positive | after 2.1 s validation resumed 422
+2026-12-31T14:06:43.491392+00:00 Natural window expiry | replay 202 | held 50
+2026-12-31T14:06:43.509314+00:00 auth/register bounded invalid forms 9 edge 429 count 3
+2026-12-31T14:06:43.548071+00:00 generate bounded invalid forms 24 edge 429 count 4
+2026-12-31T14:06:46.003662+00:00 Limiter stopped | generation 503 | no jobs, zero held
+2026-12-31T14:06:48.813271+00:00 Limiter restored | generation 202
+{"timestamp": "2026-12-31T14:06:10+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:10+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:10+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:10+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:10+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:10+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:43+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:43+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:43+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:43+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:43+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:43+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:43+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:10.223739+00:00", "event": "http_response", "security": "waf_block", "rule": "active_markup", "status": 403}
+{"timestamp": "2026-12-31T14:06:10.287576+00:00", "event": "http_response", "security": "hidden_or_missing", "rule": null, "status": 404}
+{"timestamp": "2026-12-31T14:06:10.292362+00:00", "event": "http_response", "security": "quota", "rule": null, "status": 429}
+{"timestamp": "2026-12-31T14:06:10.326267+00:00", "event": "http_response", "security": "user_rate", "rule": null, "status": 429}
+{"timestamp": "2026-12-31T14:06:10.328413+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:10.330499+00:00", "event": "http_response", "security": "waf_block", "rule": "active_markup", "status": 403}
+{"timestamp": "2026-12-31T14:06:43.510553+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.512447+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.514531+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.516456+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.518491+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.520128+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.522749+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.524373+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.526109+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.527753+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.529398+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.530907+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.532483+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.534003+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.535422+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.537280+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.539100+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.540804+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.542308+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.543994+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:45.991288+00:00", "event": "http_response", "security": "limit_unavailable", "rule": null, "status": 503}
+2026-12-31T14:06:49.161942+00:00 forge_security_events_total{reason="edge_rate"} 13.0
+2026-12-31T14:06:49.162064+00:00 forge_security_events_total{reason="user_rate"} 1.0
+2026-12-31T14:06:49.162128+00:00 forge_security_events_total{reason="quota"} 1.0
+2026-12-31T14:06:49.162188+00:00 forge_security_events_total{reason="limit_unavailable"} 1.0
+2026-12-31T14:06:49.162246+00:00 forge_security_events_total{reason="waf_block"} 2.0
+2026-12-31T14:06:49.162302+00:00 forge_security_events_total{reason="hidden_or_missing"} 1.0
+2026-12-31T14:06:49.162356+00:00 forge_security_events_total{reason="authentication"} 21.0
+2026-12-31T14:06:49.162373+00:00 PASS sanitized logs and rejection classifications

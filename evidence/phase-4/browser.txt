@@ -1,0 +1,14 @@
+200 /studio nginx
+200 /style.css nginx
+200 /status.js nginx
+200 /studio.js nginx
+200 /health nginx
+201 /api/auth/register nginx
+200 /api/auth/login nginx
+200 /api/auth/me nginx
+200 /api/generation-cost nginx
+200 /api/jobs nginx
+200 /api/credits/history nginx
+200 /api/jobs nginx
+200 /api/credits/balance nginx
+PASS Chrome loaded through Nginx, same-origin sign-up and dashboard, logout

@@ -1,0 +1,8 @@
+app same image ID False same layers True
+PASS src-b517b3751fccc402 app same file hashes, runtime config except project label and package versions where applicable
+proxy same image ID False same layers True
+PASS src-b517b3751fccc402 proxy same file hashes, runtime config except project label and package versions where applicable
+queue same image ID False same layers True
+PASS src-b517b3751fccc402 queue same file hashes, runtime config except project label and package versions where applicable
+migrate same image ID False same layers True
+PASS src-b517b3751fccc402 migrate same file hashes, runtime config except project label and package versions where applicable

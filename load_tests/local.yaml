@@ -1,0 +1,18 @@
+services:
+  app:
+    image: forge-app:src-b21a9d5bdb1ce948
+  worker:
+    image: forge-queue:src-b21a9d5bdb1ce948
+  dispatcher:
+    image: forge-queue:src-b21a9d5bdb1ce948
+  proxy:
+    image: forge-proxy:src-b21a9d5bdb1ce948
+  migrate:
+    image: forge-migrate:src-b21a9d5bdb1ce948
+  exporter:
+    image: forge-exporter:src-b21a9d5bdb1ce948
+  journey:
+    image: forge-journey:src-b21a9d5bdb1ce948
+  prometheus:
+    networks: [console]
+    ports: ["127.0.0.1:19111:9090"]

@@ -1,0 +1,7 @@
+2026-12-31T14:51:39.187515+00:00 authentication 401
+2026-12-31T14:51:39.814981+00:00 waf_block 403
+2026-12-31T14:51:39.861567+00:00 quota 429
+2026-12-31T14:51:39.893247+00:00 user_rate 429
+2026-12-31T14:51:56+00:00 edge_rate 429
+2026-12-31T14:51:52.161449+00:00 hidden_or_missing 404
+{'authentication': 6, 'waf_block': 1, 'quota': 1, 'user_rate': 1, 'edge_rate': 30, 'hidden_or_missing': 2}

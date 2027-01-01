@@ -1,0 +1,19 @@
+deploy src-c207338a7587264b project forge-rehearsal4
+PASS migration 0002
+PASS internal readiness via application SQL role
+Serving http://127.0.0.1:18084
+{"timestamp": "2026-12-29T20:54:43.727166+00:00", "action": "deploy", "version": "src-c207338a7587264b", "outcome": "failed", "smoke": "failed"}
+FORGE operation stopped: frontend contains an absolute loopback API URL
+PASS invalid API URL rejected. Restoring verified release src-2fc602e5c7bae1df
+rollback src-2fc602e5c7bae1df project forge-rehearsal4
+PASS prior image IDs and database schema 0002
+PASS internal readiness via application SQL role
+Serving http://127.0.0.1:18084
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+PASS auth, initial credits 100, POST /api/generate 202, foreign GET 404 357ff660-ba30-4f64-af2b-6823efc97759
+Job PENDING 0.02 seconds
+Job PROCESSING 2.03 seconds
+Job SUCCEEDED 32.34 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+{"timestamp": "2026-12-29T20:55:28.994800+00:00", "action": "rollback", "version": "src-2fc602e5c7bae1df", "outcome": "passed", "smoke": "passed"}
+PASS rollback to src-2fc602e5c7bae1df

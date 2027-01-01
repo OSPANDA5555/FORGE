@@ -1,0 +1,16 @@
+LUNA OWN JOB 200 | ORION CROSS-USER 404 = MISSING 404 | AVAILABLE 90 vs 100
+forge_app NOSUPERUSER NOBYPASSRLS | FOREIGN ROWS 0 IN 4 TABLES | SAME CONNECTION AFTER COMMIT 0
+TWO SUCCESS CALLS | ONE SETTLEMENT | TOTAL 90 RESERVED 0 | DUPLICATE INSERT REJECTED
+12 CONCURRENT RESERVATIONS | 10 COMMITTED | 2 REJECTED | RESERVED 100 AVAILABLE 0
+PARALLEL RETRIES | 6 REQUESTS | 1 JOB | 6 SUCCESS CALLS | 1 CHARGE
+FOREIGN JOB INSERT DENIED 42501 | SAME CONNECTION AFTER ROLLBACK 0
+A and B each saw 1 profile, 1 account, 1 job, 2 ledger rows. Foreign rows 0 both ways.
+Foreign profile INSERT rejected by WITH CHECK. Account/job UPDATE denied by grants. SQLSTATE 42501.
+One physical backend PID 292 across 6 checkouts. A commit, B rollback.
+Missing and malformed context after each return: 0 rows in four tables, reserve denied 42501.
+forge_app no privileged flags, memberships, table ownership or schema CREATE. 16 prohibited operations denied 42501.
+forge_worker no privileged flags, memberships, table ownership or schema CREATE. 18 prohibited operations denied 42501.
+forge_dispatch no privileged flags, memberships, table ownership or schema CREATE. 20 prohibited operations denied 42501.
+forge_monitor no privileged flags, memberships, table ownership or schema CREATE. 20 prohibited operations denied 42501.
+Final 10 available, 2 contenders, 1 commit, 1 rejection, 0 available. Ledger agrees.
+============================= 69 passed in 44.05s ==============================

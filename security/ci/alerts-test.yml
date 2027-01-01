@@ -1,0 +1,28 @@
+rule_files: [alerts.yml]
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'forge_security_events_total{reason="hidden_or_missing"}'
+        values: '0+0x12 8+0x24'
+      - series: 'forge_security_events_total{reason="edge_rate"}'
+        values: '0+0x12 30+0x24'
+    alert_rule_test:
+      - {eval_time: 1m10s, alertname: RepeatedAuthorizationFailures, exp_alerts: []}
+      - {eval_time: 1m10s, alertname: AbnormalAPIRequestVolume, exp_alerts: []}
+      - eval_time: 1m25s
+        alertname: RepeatedAuthorizationFailures
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: Repeated forbidden or concealed job responses
+              runbook: docs/runbooks/security-incident-response.md#access
+      - eval_time: 1m25s
+        alertname: AbnormalAPIRequestVolume
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: Elevated edge or account rate rejections
+              runbook: docs/runbooks/security-incident-response.md#volume
+      - {eval_time: 2m15s, alertname: RepeatedAuthorizationFailures, exp_alerts: []}
+      - {eval_time: 2m15s, alertname: AbnormalAPIRequestVolume, exp_alerts: []}

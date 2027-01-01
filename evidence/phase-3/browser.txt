@@ -1,0 +1,15 @@
+POST /api/generate 202 browser ms to response headers 25.345 {"job_id":"c654305f-5f93-45b6-b385-42f83fde455d","status":"PENDING","status_url":"/api/jobs/c654305f-5f93-45b6-b385-42f83fde455d"}
+PROCESSING Total credits
+100
+Reserved
+10
+Available
+90
+SUCCEEDED Total credits
+90
+Reserved
+0
+Available
+90 c654305f · 12/29/2026, 11:11:51 PM · Simulated result mock://forge/c654305f-5f93-45b6-b385-42f83fde455d
+SUCCEEDED · attempt 1
+Mobile width 375px passed

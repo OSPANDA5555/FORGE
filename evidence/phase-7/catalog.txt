@@ -1,0 +1,110 @@
+Pager usage is off.
+Output format is unaligned.
+BEGIN
+now|current_database|current_setting|version_num
+2026-12-31 08:52:25.344163+00|forge|16.15|0004
+datname|owner|datacl
+forge|postgres|{postgres=CTc/postgres,forge_owner=c/postgres,forge_app=c/postgres,forge_worker=c/postgres,forge_dispatch=c/postgres,forge_monitor=c/postgres}
+nspname|owner|nspacl
+information_schema|postgres|{postgres=UC/postgres,=U/postgres}
+pg_catalog|postgres|{postgres=UC/postgres,=U/postgres}
+public|pg_database_owner|{pg_database_owner=UC/pg_database_owner,forge_owner=UC/pg_database_owner,forge_app=U/pg_database_owner,forge_worker=U/pg_database_owner,forge_dispatch=U/pg_database_owner,forge_monitor=U/pg_database_owner}
+rolname|rolcanlogin|rolsuper|rolbypassrls|rolcreaterole|rolcreatedb|rolreplication|memberships
+forge_app|t|f|f|f|f|f|{}
+forge_dispatch|t|f|f|f|f|f|{}
+forge_monitor|t|f|f|f|f|f|{}
+forge_owner|t|f|f|f|f|f|{}
+forge_worker|t|f|f|f|f|f|{}
+postgres|t|t|t|t|t|t|{}
+relname|pg_get_userbyid|relrowsecurity|relforcerowsecurity|relacl
+accounts|forge_owner|t|f|{forge_owner=arwdDxt/forge_owner,forge_app=r/forge_owner}
+alembic_version|forge_owner|f|f|
+jobs|forge_owner|t|f|{forge_owner=arwdDxt/forge_owner}
+ledger|forge_owner|t|f|{forge_owner=arwdDxt/forge_owner,forge_app=r/forge_owner}
+outbox|forge_owner|t|f|
+recovery_activity|forge_owner|f|f|
+users|forge_owner|t|f|
+grantee|table_name|privilege_type|columns
+forge_app|accounts|SELECT|balance, created_at, reserved, user_id
+forge_app|jobs|SELECT|attempt_count, completed_at, cost, created_at, failure, id, prompt, request_id, request_key, result_ref, started_at, status, updated_at, user_id
+forge_app|ledger|SELECT|balance_delta, created_at, id, job_id, kind, reserved_delta, user_id
+forge_app|users|INSERT|email, id, password_hash
+forge_app|users|SELECT|created_at, email, id, role
+tablename|policyname|roles|cmd|qual|with_check
+accounts|own|{forge_app}|ALL|(user_id = app_owner())|(user_id = app_owner())
+jobs|own|{forge_app}|ALL|(user_id = app_owner())|(user_id = app_owner())
+ledger|own|{forge_app}|ALL|(user_id = app_owner())|(user_id = app_owner())
+users|own|{forge_app}|ALL|(id = app_owner())|(id = app_owner())
+oid|pg_get_userbyid|prosecdef|proconfig|proacl
+login_record(text)|forge_owner|t|{search_path=pg_catalog}|{forge_owner=X/forge_owner,forge_app=X/forge_owner}
+take_event()|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_dispatch=X/forge_owner}
+published(uuid,uuid,double precision)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_dispatch=X/forge_owner}
+start_attempt(uuid)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+close_attempt(uuid,uuid,text,double precision,boolean)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner}
+finish_attempt(uuid,uuid,text,double precision)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+recovery_candidates()|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+recover_job_impl(uuid)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner}
+recover_job(uuid)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+operational_snapshot()|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_monitor=X/forge_owner}
+app_owner()|forge_owner|f|{"search_path=pg_catalog, pg_temp"}|{forge_owner=X/forge_owner,forge_app=X/forge_owner}
+provision_account()|forge_owner|t|{"search_path=pg_catalog, public, pg_temp"}|{forge_owner=X/forge_owner}
+reserve_job(text,text,uuid)|forge_owner|t|{"search_path=pg_catalog, public, pg_temp"}|{forge_owner=X/forge_owner,forge_app=X/forge_owner}
+cancel_waiting(uuid)|forge_owner|t|{"search_path=pg_catalog, public, pg_temp"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+pg_get_userbyid|defaclobjtype|defaclacl
+forge_owner|f|{forge_owner=X/forge_owner}
+conrelid|conname|convalidated|pg_get_constraintdef
+alembic_version|alembic_version_pkc|t|PRIMARY KEY (version_num)
+users|users_email_check|t|CHECK ((email = lower(email)))
+users|users_email_key|t|UNIQUE (email)
+users|users_pkey|t|PRIMARY KEY (id)
+users|users_role_check|t|CHECK ((role = ANY (ARRAY['user'::text, 'admin'::text])))
+accounts|accounts_balance_check|t|CHECK ((balance >= 0))
+accounts|accounts_check|t|CHECK (((reserved >= 0) AND (reserved <= balance)))
+accounts|accounts_pkey|t|PRIMARY KEY (user_id)
+accounts|accounts_user_id_fkey|t|FOREIGN KEY (user_id) REFERENCES users(id)
+jobs|jobs_attempt_count_check|t|CHECK (((attempt_count >= 0) AND (attempt_count <= 3)))
+jobs|jobs_cost_check|t|CHECK ((cost = 10))
+jobs|jobs_pkey|t|PRIMARY KEY (id)
+jobs|jobs_prompt_check|t|CHECK (((length(prompt) >= 1) AND (length(prompt) <= 2000)))
+jobs|jobs_request_key_check|t|CHECK (((length(request_key) >= 1) AND (length(request_key) <= 128)))
+jobs|jobs_status_check|t|CHECK ((status = ANY (ARRAY['PENDING'::text, 'QUEUED'::text, 'PROCESSING'::text, 'SUCCEEDED'::text, 'FAILED'::text, 'CANCELLED'::text])))
+jobs|jobs_user_id_fkey|t|FOREIGN KEY (user_id) REFERENCES accounts(user_id)
+jobs|jobs_user_id_id_key|t|UNIQUE (user_id, id)
+jobs|jobs_user_id_request_key_key|t|UNIQUE (user_id, request_key)
+ledger|ledger_check|t|CHECK ((((job_id IS NULL) AND (kind = 'INITIAL'::text) AND (balance_delta = 100) AND (reserved_delta = 0)) OR ((job_id IS NOT NULL) AND (((kind = 'RESERVE'::text) AND (balance_delta = 0) AND (reserved_delta = 10)) OR ((kind = 'SETTLE'::text) AND (balance_delta = '-10'::integer) AND (reserved_delta = '-10'::integer)) OR ((kind = 'RELEASE'::text) AND (balance_delta = 0) AND (reserved_delta = '-10'::integer))))))
+ledger|ledger_job_id_kind_key|t|UNIQUE (job_id, kind)
+ledger|ledger_pkey|t|PRIMARY KEY (id)
+ledger|ledger_user_id_fkey|t|FOREIGN KEY (user_id) REFERENCES accounts(user_id)
+ledger|ledger_user_id_job_id_fkey|t|FOREIGN KEY (user_id, job_id) REFERENCES jobs(user_id, id)
+outbox|outbox_attempts_check|t|CHECK ((attempts >= 0))
+outbox|outbox_check|t|CHECK (((status = 'SENDING'::text) = (claim IS NOT NULL)))
+outbox|outbox_job_id_fkey|t|FOREIGN KEY (job_id) REFERENCES jobs(id)
+outbox|outbox_pkey|t|PRIMARY KEY (job_id)
+outbox|outbox_status_check|t|CHECK ((status = ANY (ARRAY['READY'::text, 'SENDING'::text, 'PUBLISHED'::text])))
+recovery_activity|recovery_activity_pkey|t|PRIMARY KEY (singleton)
+recovery_activity|recovery_activity_singleton_check|t|CHECK (singleton)
+indexdef
+CREATE UNIQUE INDEX accounts_pkey ON public.accounts USING btree (user_id)
+CREATE UNIQUE INDEX alembic_version_pkc ON public.alembic_version USING btree (version_num)
+CREATE INDEX credit_history ON public.ledger USING btree (user_id, created_at DESC, id DESC)
+CREATE INDEX dispatch_due ON public.outbox USING btree (due) WHERE (status <> 'PUBLISHED'::text)
+CREATE INDEX job_age ON public.jobs USING btree (status, updated_at)
+CREATE INDEX job_history ON public.jobs USING btree (user_id, created_at DESC, id DESC)
+CREATE INDEX job_leases ON public.jobs USING btree (lease_until) WHERE (status = 'PROCESSING'::text)
+CREATE UNIQUE INDEX jobs_pkey ON public.jobs USING btree (id)
+CREATE UNIQUE INDEX jobs_user_id_id_key ON public.jobs USING btree (user_id, id)
+CREATE UNIQUE INDEX jobs_user_id_request_key_key ON public.jobs USING btree (user_id, request_key)
+CREATE UNIQUE INDEX ledger_job_id_kind_key ON public.ledger USING btree (job_id, kind)
+CREATE UNIQUE INDEX ledger_pkey ON public.ledger USING btree (id)
+CREATE UNIQUE INDEX one_initial ON public.ledger USING btree (user_id) WHERE (kind = 'INITIAL'::text)
+CREATE UNIQUE INDEX one_outcome ON public.ledger USING btree (job_id) WHERE (kind = ANY (ARRAY['SETTLE'::text, 'RELEASE'::text]))
+CREATE UNIQUE INDEX outbox_pkey ON public.outbox USING btree (job_id)
+CREATE UNIQUE INDEX recovery_activity_pkey ON public.recovery_activity USING btree (singleton)
+CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)
+CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)
+usename|state|count
+forge_app|idle|2
+forge_dispatch|idle|1
+forge_worker|idle|1
+postgres|active|1
+COMMIT

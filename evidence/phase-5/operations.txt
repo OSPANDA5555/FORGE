@@ -1,0 +1,51 @@
+== restarts ==
+Snapshot accounts|balance|reserved|jobs|ledger|outbox 7|650|0|13|33|13
+readiness 200 liveness 200
+PASS API restart 7|650|0|13|33|13
+readiness 200 liveness 200
+readiness 200 liveness 200
+PASS redis restarted
+readiness 503 liveness 200
+readiness 200 liveness 200
+PASS db restarted
+PASS persistent records 7|650|0|13|33|13
+== rollback ==
+deploy src-007b77686da563f3 project forge-rehearsal5
+PASS migration 0003
+PASS internal readiness via application SQL role
+{"timestamp": "2026-12-30T17:20:07.782206+00:00", "action": "deploy", "version": "src-007b77686da563f3", "outcome": "failed", "smoke": "failed"}
+FORGE operation stopped: frontend contains an absolute loopback API URL
+PASS invalid API URL rejected. Restoring verified release src-aa1d3c4e4cff9663
+rollback src-aa1d3c4e4cff9663 project forge-rehearsal5
+PASS prior image IDs and database schema 0003
+PASS internal readiness via application SQL role
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+PASS auth, initial credits 100, POST /api/generate 202, foreign GET 404 8346a5b9-74c7-42ac-8f41-f4b7d5a00746
+Job PENDING 0.08 seconds
+Job PROCESSING 2.08 seconds
+Job SUCCEEDED 4.1 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+{"timestamp": "2026-12-30T17:20:39.500107+00:00", "action": "rollback", "version": "src-aa1d3c4e4cff9663", "outcome": "passed", "smoke": "passed"}
+PASS rollback to src-aa1d3c4e4cff9663
+== compare ==
+app same image ID False same layers True
+PASS src-aa1d3c4e4cff9663 app same file hashes, runtime config except project label and package versions where applicable
+proxy same image ID False same layers True
+PASS src-aa1d3c4e4cff9663 proxy same file hashes, runtime config except project label and package versions where applicable
+queue same image ID False same layers True
+PASS src-aa1d3c4e4cff9663 queue same file hashes, runtime config except project label and package versions where applicable
+migrate same image ID False same layers True
+PASS src-aa1d3c4e4cff9663 migrate same file hashes, runtime config except project label and package versions where applicable
+journey same image ID False same layers True
+PASS src-aa1d3c4e4cff9663 journey same file hashes, runtime config except project label and package versions where applicable
+exporter same image ID False same layers True
+PASS src-aa1d3c4e4cff9663 exporter same file hashes, runtime config except project label and package versions where applicable
+== restore ==
+Isolated scratch database restore_bd74b57e848e8139526a
+users 17
+accounts 17
+jobs 8
+ledger 33
+outbox 8
+PASS restored balances, reservations and ledger totals. Violations 0
+Removed only scratch database restore_bd74b57e848e8139526a

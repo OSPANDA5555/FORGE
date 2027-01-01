@@ -1,0 +1,36 @@
+before 2026-12-31T15:24:59.182737+00:00 src-2de6372ad4a11044 BLOCK {'LOW': 299, 'HIGH': 251, 'MEDIUM': 475, 'UNKNOWN': 92}
+201 distinct advisory IDs
+forge-check-api {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+  sha256:59bb7695efb338298ea05a7afc697eb969efd84c4abe77ca8d430a2a653485dc
+forge-check-queue {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+  sha256:ab3de428654acbc97d15cfee821346e7504455ac53e8e5afa24fada66f00c3f6
+forge-check-proxy {'HIGH': 9, 'MEDIUM': 7, 'LOW': 3}
+  sha256:8513b6d1eb4fb1ba8fb30bfd6eca8e541f7ffc915bb9430fb09177e236ca8346
+forge-check-migrate {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+  sha256:073dc6d75c0776d873a138ab961c5da2ae7ba8acfa6c8d4389f2d4a90ab064fb
+forge-check-exporter {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+  sha256:abf668d2a7c1a11c33437fa4b0cbad044ce02cdffb12d5b55dda32b228cad314
+forge-check-journey {'HIGH': 26, 'MEDIUM': 20, 'LOW': 8}
+  sha256:3bebfac531ec8cf3ddf7430d2b82f95195e43d7065af17646e8f4d3f23591e4a
+
+after 2026-12-31T19:20:24.378068+00:00 src-c9702eeab63d051b BLOCK {'LOW': 288, 'HIGH': 216, 'MEDIUM': 448, 'UNKNOWN': 92}
+152 distinct advisory IDs
+forge-check-api {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+  sha256:ed03ed47b486cfea10331c4a98411bb00611cb902d75d2549c24f83697e09e6a
+forge-check-queue {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+  sha256:784053de07433906a1cd8ce39226f812144a407cecb231f2be8536021bc6054f
+forge-check-proxy {}
+  sha256:b824a18651bfd2badf2a738b12d8e4a6408588ba73254fe794684003842ce38c
+forge-check-migrate {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+  sha256:9e75f35e6a6368052c06e0b9b8a1898bd5ff853e4d7da32b877b84bef1debf94
+forge-check-exporter {'LOW': 72, 'HIGH': 54, 'MEDIUM': 112, 'UNKNOWN': 23}
+  sha256:dc035d59cdaf89440f584d5a60e308ea4c5699e2f059214b72a6414e945c9b97
+forge-check-journey {}
+  sha256:9da1d668c3d569a11a7976502f24f8848c5862949ab0e8a485cc8d315d96cf69
+
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-31 07:08:14.143578721 +0000 UTC
+  NextUpdate: 2027-01-01 07:08:14.1435781 +0000 UTC
+  DownloadedAt: 2026-12-31 15:14:53.510758 +0000 UTC

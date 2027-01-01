@@ -1,0 +1,29 @@
+PASS 39 live PromQL queries, metric redaction and seven healthy rules
+2026-12-31T14:05:49.034+00:00 A HTTP 202 counter 2.0 to 3.0 completed 2.0 to 3.0
+2026-12-31T14:06:22.161+00:00 WorkerUnavailable FIRING observed by 1s polling
+2026-12-31T14:06:22.163+00:00 QueueBacklogGrowing FIRING observed by 1s polling
+2026-12-31T14:06:47.387+00:00 WorkerUnavailable INACTIVE observed by 1s polling
+2026-12-31T14:06:47.388+00:00 QueueBacklogGrowing INACTIVE observed by 1s polling
+2026-12-31T14:06:56.462+00:00 HighGenerationFailureRate FIRING observed by 1s polling
+2026-12-31T14:06:56.486+00:00 B failed total 0.0 to 4.0 released 4.0 depth 0.0
+2026-12-31T14:07:42.023+00:00 HighGenerationFailureRate INACTIVE observed by 1s polling
+2026-12-31T14:08:46.425+00:00 GenerationJourneyFailed FIRING observed by 1s polling
+2026-12-31T14:08:46.429+00:00 detection 63.32 seconds from switch start, /health 200
+2026-12-31T14:09:26.519+00:00 GenerationJourneyFailed INACTIVE observed by 1s polling
+2026-12-31T14:09:26.523+00:00 PASS restored normal service, zero active alerts and zero invariant violations
+PASS 39 live PromQL queries, metric redaction and seven healthy rules
+FORGE operation stopped: frontend contains an absolute loopback API URL
+PASS invalid API URL rejected. Restoring verified release src-d07ffb30288d3cf3
+PASS prior image IDs and database schema 0004
+{"timestamp": "2026-12-31T14:10:00.243689+00:00", "action": "rollback", "version": "src-d07ffb30288d3cf3", "outcome": "passed", "smoke": "passed"}
+PASS rollback to src-d07ffb30288d3cf3
+Snapshot accounts|balance|reserved|jobs|ledger|outbox 6|560|0|8|22|8
+readiness 200 liveness 200
+PASS API restart 6|560|0|8|22|8
+readiness 200 liveness 200
+readiness 200 liveness 200
+PASS redis restarted
+readiness 503 liveness 200
+readiness 200 liveness 200
+PASS db restarted
+PASS persistent records 6|560|0|8|22|8

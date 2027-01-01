@@ -1,0 +1,18 @@
+Thu Dec 31 14:06:29 UTC 2026
+SERVICE        STATUS                    PORTS
+alertmanager   Up 32 seconds (healthy)   9093/tcp
+app            Up 51 seconds (healthy)   
+db             Up 6 minutes (healthy)    5432/tcp
+dispatcher     Up 51 seconds (healthy)   
+exporter       Up 33 seconds (healthy)   
+grafana        Up 32 seconds (healthy)   127.0.0.1:3000->3000/tcp
+journey        Up 32 seconds (healthy)   
+limits         Up 58 seconds (healthy)   6379/tcp
+prometheus     Up 33 seconds (healthy)   9090/tcp
+proxy          Up 40 seconds (healthy)   127.0.0.1:8000->8080/tcp
+redis          Up 6 minutes (healthy)    6379/tcp
+worker         Up 51 seconds (healthy)   
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+API middleware ['log_request']
+Inspection module backend.app.guard active quota 5

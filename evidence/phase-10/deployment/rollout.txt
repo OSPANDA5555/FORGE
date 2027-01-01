@@ -1,0 +1,28 @@
+2026-12-31T20:07:45.730665+00:00
+Source src-b21a9d5bdb1ce948
+Project forge previously verified src-d07ffb30288d3cf3
+Schema 0004
+Active jobs 0
+Rows users jobs ledger 33|13|59
+users 33
+accounts 33
+jobs 13
+ledger 59
+outbox 13
+PASS restored balances, reservations and ledger totals. Violations 0
+deploy src-b21a9d5bdb1ce948 project forge
+Verified scanned image app sha256:fadfea40cb757ec95f579f5fd6e7edfd7b744855e8e14e952aa7533811763f71
+Verified scanned image worker sha256:81472115b938c0c4223b29113f81eae2c13f0c958251056ebcfd175ae3de88a2
+Verified scanned image proxy sha256:492a7621ce727e0812a4385c6400828392808f7864c57cda6d7c7b0e8f1fedec
+Verified scanned image migrate sha256:a3b547e6cc670bec86f2bcdd94422a128b8c64f6934a0a19075ca0839872df6b
+Verified scanned image exporter sha256:8b1d56ef96590a41b78a4499b3122888b35fe7630b69a180d858c1d2da775ef2
+Verified scanned image journey sha256:01bc2e7bf1fb1dc4c7d6e38c1e3f42c898b73f58e095c89235c4e30bbcac164b
+PASS migration 0004
+PASS internal readiness via application SQL role
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+PASS auth, initial credits 100, POST /api/generate 202, foreign GET 404
+Job PENDING 0.07 seconds
+Job PROCESSING 2.11 seconds
+Job SUCCEEDED 44.6 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+{"timestamp": "2026-12-31T20:08:33.499971+00:00", "action": "deploy", "version": "src-b21a9d5bdb1ce948", "outcome": "passed", "smoke": "passed"}

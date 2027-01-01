@@ -1,0 +1,21 @@
+2026-12-31T08:30:47.245Z Chrome /studio
+CSP default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'
+x-content-type-options nosniff
+x-frame-options DENY
+referrer-policy no-referrer
+Without JavaScript, form method post password input disabled true
+New registration 200 same account 200 identical status and body true
+PASS memory-only sign-in, empty local/session storage and cookies, logout and reload
+GET /api/auth/me 200
+GET /api/credits/balance 200
+GET /api/credits/history 200
+GET /api/generation-cost 200
+GET /api/jobs 200
+GET /health 200
+GET /status.js 200
+GET /studio 200
+GET /studio.js 200
+GET /style.css 200
+POST /api/auth/login 200
+POST /api/auth/register 200
+PASS same origin, served assets match source, sampled exposure checks

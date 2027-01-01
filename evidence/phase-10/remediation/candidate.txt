@@ -1,0 +1,26 @@
+Unpatched Python candidate, local Trivy metadata
+python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc {'Family': 'alpine', 'Name': '3.25.1'}
+alpine 38 packages
+busybox 1.38.0-r9 CVE-2026-124747 HIGH 1.38.0-r12
+busybox 1.38.0-r9 CVE-2026-38753 MEDIUM 1.38.0-r10
+busybox 1.38.0-r9 CVE-2026-38755 MEDIUM 1.38.0-r13
+busybox 1.38.0-r9 CVE-2025-60876 LOW 1.38.0-r11
+busybox-binsh 1.38.0-r9 CVE-2026-124747 HIGH 1.38.0-r12
+busybox-binsh 1.38.0-r9 CVE-2026-38753 MEDIUM 1.38.0-r10
+busybox-binsh 1.38.0-r9 CVE-2026-38755 MEDIUM 1.38.0-r13
+busybox-binsh 1.38.0-r9 CVE-2025-60876 LOW 1.38.0-r11
+krb5-libs 1.22.4-r0 CVE-2026-155441 UNKNOWN 1.22.5-r0
+sqlite-libs 3.54.1-r0 CVE-2026-119586 HIGH 3.54.1-r1
+sqlite-libs 3.54.1-r0 CVE-2026-154739 HIGH 3.54.1-r2
+sqlite-libs 3.54.1-r0 CVE-2026-154740 HIGH 3.54.1-r2
+ssl_client 1.38.0-r9 CVE-2026-124747 HIGH 1.38.0-r12
+ssl_client 1.38.0-r9 CVE-2026-38753 MEDIUM 1.38.0-r10
+ssl_client 1.38.0-r9 CVE-2026-38755 MEDIUM 1.38.0-r13
+ssl_client 1.38.0-r9 CVE-2025-60876 LOW 1.38.0-r11
+python-pkg 1 packages
+pip 25.0.1 CVE-2025-8869 MEDIUM 25.3
+pip 25.0.1 CVE-2026-13346 MEDIUM 26.2.0
+pip 25.0.1 CVE-2026-3219 MEDIUM 26.1
+pip 25.0.1 CVE-2026-6357 MEDIUM 26.1
+pip 25.0.1 CVE-2026-8643 MEDIUM 26.1.2
+pip 25.0.1 CVE-2026-1703 LOW 26.0

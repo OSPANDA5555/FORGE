@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORGE · Application security review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#182832;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1210px;margin:auto;padding:38px 34px}header{border-top:5px solid #173244;padding-top:18px;display:flex;justify-content:space-between}
+small,header,b{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:42px;line-height:1.1;letter-spacing:-1.6px;margin:30px 0 12px}p{color:#4b6069}h2{font-size:20px;letter-spacing:-.4px;margin:28px 0 12px}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+article{background:#fff;padding:20px;border:1px solid #d2dcda;border-radius:8px}
+article strong{font-size:32px;display:block;color:#0d6558;margin:4px 0}article p{font-size:14px}
+a{color:#0a6258;text-underline-offset:3px}table{border-collapse:collapse;width:100%;background:white;font-size:15px}
+td,th{text-align:left;vertical-align:top;padding:15px;border-bottom:1px solid #d2dcda}
+th{background:#193343;color:#fff;font-size:13px;font-weight:500}
+b{display:inline-block;border-radius:4px;color:#305775;background:#e3eef6;padding:4px 7px;font-size:11px}
+.mid{background:#fcead2;color:#93470e}footer{border-top:1px solid #abbcbf;margin-top:25px;padding-top:14px;color:#49616d;font-size:14px}
+@media(max-width:760px){main{padding:18px}section{grid-template-columns:1fr}h1{font-size:32px}div{overflow:auto}table{min-width:700px}}
+</style>
+<main>
+<header><span>FORGE &nbsp; / &nbsp; Security review</span><span>06 &nbsp; · &nbsp; 31 Dec 2026 UTC</span></header>
+<h1>Application and API controls</h1>
+<p>Local simulation &nbsp; / &nbsp; Synthetic accounts &nbsp; / &nbsp; Release src-97f3ac0867d6d2e4</p>
+<section>
+<article><small>Regression tests</small><strong>62 passed</strong><p>55 existing cases and 7 new cases. <a href="tests.txt">Read results</a></p></article>
+<article><small>Findings by severity</small><strong>1 medium · 2 low</strong><p>One of the low ratings is a policy gap. <a href="../../docs/security/findings-register.md">Register</a></p></article>
+<article><small>Retest evidence</small><strong>3 changes verified</strong><p>Compare Chrome <a href="before.txt">before</a> and <a href="after.txt">after deployment</a>.</p></article>
+</section>
+<h2>Findings and residual risk</h2>
+<div><table>
+<thead><tr><th>Asset</th><th>Severity</th><th>Observed condition</th><th>Control and status</th></tr></thead>
+<tbody>
+<tr><td>SEC-02 · Password field</td><td><b class="mid">Medium</b></td><td>Native GET fallback if Studio scripts fail</td><td><strong>Fixed.</strong> Disabled until ready, POST fallback and no native forms.</td></tr>
+<tr><td>SEC-01 · Membership</td><td><b>Low</b></td><td>Distinct new and duplicate responses</td><td><strong>Direct signal fixed.</strong> Same acknowledgment. Later login can still reveal availability.</td></tr>
+<tr><td>SEC-03 · Studio</td><td><b>Low</b></td><td>No browser content policy</td><td><strong>Hardened.</strong> CSP applied. No script compromise demonstrated.</td></tr>
+</tbody></table></div>
+<h2>Control evidence</h2>
+<p><a href="attack-surface.png">Interfaces</a> &nbsp; / &nbsp; <a href="boundaries.png">Trust boundaries</a> &nbsp; / &nbsp; <a href="http.txt">HTTP policy</a> &nbsp; / &nbsp; <a href="distributed.txt">Job processing</a> &nbsp; / &nbsp; <a href="isolation.txt">Service isolation</a> &nbsp; / &nbsp; <a href="monitoring.txt">Monitoring</a></p>
+<footer>Assessment limits &nbsp; · &nbsp; No production traffic, external recipients or full database audit. Independent review remains open.</footer>
+</main></html>

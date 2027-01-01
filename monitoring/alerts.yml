@@ -1,0 +1,76 @@
+groups:
+  - name: forge
+    rules:
+      - alert: GenerationJourneyFailed
+        expr: forge_journey_success == 0 or absent(forge_journey_success) or (time() - forge_journey_last_check_seconds > 60)
+        for: 35s
+        labels: {severity: critical}
+        annotations:
+          summary: Studio cannot authenticate, submit and track a generation
+          runbook: docs/runbooks/alert-response.md#journey
+      - alert: HighGenerationFailureRate
+        expr: |
+          (
+            increase(forge_jobs_failed_total[1m]) >= 3
+            and increase(forge_jobs_failed_total[1m]) /
+              (increase(forge_jobs_completed_total[1m]) + increase(forge_jobs_failed_total[1m])) > 0.25
+          ) or
+          (
+            sum(increase(forge_generation_submissions_total{result="error"}[1m])) >= 3
+            and sum(increase(forge_generation_submissions_total{result="error"}[1m])) /
+              sum(increase(forge_generation_submissions_total[1m])) > 0.25
+          )
+        for: 10s
+        labels: {severity: critical}
+        annotations:
+          summary: Frequent terminal failures or submission server errors
+          runbook: docs/runbooks/alert-response.md#generation
+      - alert: WorkerUnavailable
+        expr: forge_worker_heartbeat_age_seconds > 12 or absent(forge_worker_heartbeat_age_seconds)
+        for: 15s
+        labels: {severity: critical}
+        annotations:
+          summary: No fresh worker heartbeat
+          runbook: docs/runbooks/alert-response.md#worker
+      - alert: QueueBacklogGrowing
+        expr: forge_queue_depth >= 3
+        for: 20s
+        labels: {severity: warning}
+        annotations:
+          summary: Three or more messages waiting for a worker
+          runbook: docs/runbooks/alert-response.md#queue
+      - alert: OutboxDispatchStalled
+        expr: forge_outbox_oldest_event_age_seconds > 90
+        for: 20s
+        labels: {severity: warning}
+        annotations:
+          summary: Unpublished event older than retry budget
+          runbook: docs/runbooks/alert-response.md#outbox
+      - alert: CreditInvariantViolation
+        expr: forge_credit_invariant_violations > 0
+        for: 5s
+        labels: {severity: critical}
+        annotations:
+          summary: Account or job effects inconsistent with ledger
+          runbook: docs/runbooks/alert-response.md#credits
+      - alert: TelemetryMissing
+        expr: up == 0 or forge_postgres_up == 0 or forge_redis_up == 0 or absent(forge_credit_invariant_violations) or absent(forge_queue_depth) or absent(forge_dispatcher_heartbeat_age_seconds) or forge_dispatcher_heartbeat_age_seconds > 30
+        for: 20s
+        labels: {severity: warning}
+        annotations:
+          summary: Check scrape targets, data sources and dispatcher
+          runbook: docs/runbooks/alert-response.md#telemetry
+      - alert: RepeatedAuthorizationFailures
+        expr: sum(increase(forge_security_events_total{reason=~"authorization|hidden_or_missing"}[1m])) >= 6
+        for: 15s
+        labels: {severity: warning}
+        annotations:
+          summary: Repeated forbidden or concealed job responses
+          runbook: docs/runbooks/security-incident-response.md#access
+      - alert: AbnormalAPIRequestVolume
+        expr: sum(increase(forge_security_events_total{reason=~"edge_rate|user_rate"}[1m])) >= 20
+        for: 15s
+        labels: {severity: warning}
+        annotations:
+          summary: Elevated edge or account rate rejections
+          runbook: docs/runbooks/security-incident-response.md#volume

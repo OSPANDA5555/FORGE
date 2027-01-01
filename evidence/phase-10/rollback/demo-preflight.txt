@@ -1,0 +1,15 @@
+Fri Jan  1 00:23:11 UTC 2027
+PASS verified runtime IDs, monitoring snapshot, Compose files and schema src-d07ffb30288d3cf3
+alertmanager healthy
+app healthy
+db healthy
+dispatcher healthy
+exporter healthy
+grafana healthy
+journey healthy
+limits healthy
+prometheus healthy
+proxy healthy
+redis healthy
+worker healthy
+PASS internal readiness via application SQL role

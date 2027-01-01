@@ -1,0 +1,13 @@
+2026-12-31T20:10:06.859632+00:00
+forge_journey_success ['1']
+forge_postgres_up ['1']
+forge_redis_up ['1']
+forge_credit_invariant_violations ['0']
+forge_queue_depth ['0']
+Active Prometheus alerts 0
+PASS restricted public routes, Grafana anonymous denial, authenticated dashboard matches source
+UP ['alertmanager', 'api', 'journey', 'state']
+PASS 39 live PromQL queries, metric redaction and nine healthy rules
+journey-1  | {"timestamp":"2026-12-31T20:09:04.761Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":2687}
+journey-1  | {"timestamp":"2026-12-31T20:09:26.826Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":2059}
+journey-1  | {"timestamp":"2026-12-31T20:09:51.121Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":4290}

@@ -1,0 +1,5 @@
+2026-12-31T14:02:05.133789+00:00 observe punctuation allow
+2026-12-31T14:02:05.133858+00:00 observe ordinary prose allow
+2026-12-31T14:02:05.133886+00:00 observe literal credential allow
+2026-12-31T14:02:05.133913+00:00 observe inert tag active_markup
+2026-12-31T14:02:05.133933+00:00 observe duplicate property duplicate_field

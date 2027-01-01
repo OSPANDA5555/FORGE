@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>FORGE · One record per read, four request patterns</title>
+<style>
+body{margin:0;padding:52px 64px;font:21px/1.45 system-ui;background:#f5f7f9;color:#153148}
+header,footer{display:flex;justify-content:space-between;color:#316776;font-size:16px;letter-spacing:1.1px;font-weight:650}
+h1{font-size:47px;margin:32px 0 4px;letter-spacing:-1.5px}p{margin:0 0 33px;color:#456071}footer{margin-top:38px}
+.bar{display:flex;height:34px;background:#da7043;border-radius:7px;overflow:hidden}.bar i{background:#087c76}
+label{display:flex;justify-content:space-between;margin:24px 0 9px;font-weight:600}
+table{width:100%;border-collapse:collapse;background:white;font-size:18px}td,th{padding:16px;text-align:left;border-bottom:1px solid #d7e1e6}
+th{background:#17394d;color:white}td:first-child{font-weight:bold;color:#05736b}
+section{display:grid;grid-template-columns:1fr 55px 1.5fr;gap:14px;align-items:center;margin-bottom:15px}
+b,article{display:block;padding:20px;border-radius:8px;background:white}b{background:#194860;color:white}section:nth-of-type(-n+2) b{background:#087c76}
+small{display:block;margin-top:26px;color:#446173}strong{color:#a84822}
+</style><header><span>FORGE &nbsp; / &nbsp; 09</span><span>ISOLATED ASSESSMENT &nbsp; · &nbsp; 31 DEC 2026 UTC</span></header>
+<h1>One record per read, four request patterns</h1><p>GET /api/jobs?limit=1 · Each bar shows the share of responses within that group.</p><label>Ordinary pace<span>5 allowed &nbsp; / &nbsp; <strong>0 limited</strong></span></label><div class="bar"><i style="width:100.0%"></i></div><label>Shorter pauses<span>8 allowed &nbsp; / &nbsp; <strong>0 limited</strong></span></label><div class="bar"><i style="width:100.0%"></i></div><label>Bounded burst<span>125 allowed &nbsp; / &nbsp; <strong>30 limited</strong></span></label><div class="bar"><i style="width:80.64516129032258%"></i></div><label>After cooldown<span>3 allowed &nbsp; / &nbsp; <strong>0 limited</strong></span></label><div class="bar"><i style="width:100.0%"></i></div><small>All protections stayed on. The burst produced 30 HTTP 429 responses out of 155 (19.35%). No server errors.</small><footer><span>forge-audit9 &nbsp; / &nbsp; synthetic data</span><span>14:51:39 – 14:52:10 UTC &nbsp; · &nbsp; measurements.csv</span></footer>

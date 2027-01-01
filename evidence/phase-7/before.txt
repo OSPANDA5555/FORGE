@@ -1,0 +1,8 @@
+(datetime.datetime(2026, 12, 31, 8, 46, 10, 814555, tzinfo=datetime.timezone.utc), 'forge_app', 'forge')
+accounts balance UPDATE True
+accounts reserved UPDATE True
+ledger kind INSERT True
+jobs status UPDATE True
+jobs result_ref INSERT True
+jobs lease_id SELECT True
+outbox job_id INSERT True

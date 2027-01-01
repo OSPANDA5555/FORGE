@@ -1,0 +1,5 @@
+# Disposable evidence stack only. Never use on the main deployment.
+services:
+  prometheus:
+    networks: [console]
+    ports: ["127.0.0.1:19095:9090"]

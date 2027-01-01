@@ -1,0 +1,16 @@
+Built sha256:ed03ed47b486cfea10331c4a98411bb00611cb902d75d2549c24f83697e09e6a  [forge-check-api]
+Built sha256:784053de07433906a1cd8ce39226f812144a407cecb231f2be8536021bc6054f  [forge-check-queue]
+Built sha256:b824a18651bfd2badf2a738b12d8e4a6408588ba73254fe794684003842ce38c  [forge-check-proxy]
+Built sha256:9e75f35e6a6368052c06e0b9b8a1898bd5ff853e4d7da32b877b84bef1debf94  [forge-check-migrate]
+Built sha256:dc035d59cdaf89440f584d5a60e308ea4c5699e2f059214b72a6414e945c9b97  [forge-check-exporter]
+Built sha256:9da1d668c3d569a11a7976502f24f8848c5862949ab0e8a485cc8d315d96cf69  [forge-check-journey]
+build 2026-12-31T19:20:00.665036+00:00 src-c9702eeab63d051b 6 runtime targets, browser launched
+forge-check-api findings 261
+forge-check-queue findings 261
+forge-check-proxy findings 0
+forge-check-migrate findings 261
+forge-check-exporter findings 261
+forge-check-journey findings 0
+containers 2026-12-31T19:20:24.378068+00:00 src-c9702eeab63d051b BLOCK {'LOW': 288, 'HIGH': 216, 'MEDIUM': 448, 'UNKNOWN': 92}
+Local gate reevaluation from same-revision reports {'repository': {'result': 'success'}, 'secrets': {'result': 'success'}, 'dependencies': {'result': 'success'}, 'static': {'result': 'success'}, 'regression': {'result': 'success'}, 'containers': {'result': 'failure'}}
+gate 2026-12-31T19:21:14.026871+00:00 src-c9702eeab63d051b BLOCK

@@ -1,0 +1,11 @@
+2026-12-31T14:52:19.600+00:00 after {'forge_http_requests_total': 190.0, 'forge_http_request_duration_seconds_count': 190.0, 'forge_http_request_duration_seconds_sum': 0.6858197119981924, 'edge_rate': 30.0, 'user_rate': 1.0, 'quota': 1.0, 'limit_unavailable': 0.0, 'waf_block': 1.0, 'authentication': 7.0, 'authorization': 0.0, 'hidden_or_missing': 3.0, 'journey': 1.0}
+authentication expected 6 observed 6.0
+authorization expected 0 observed 0.0
+hidden_or_missing expected 2 observed 2.0
+waf_block expected 1 observed 1.0
+user_rate expected 1 observed 1.0
+quota expected 1 observed 1.0
+edge_rate expected 30 observed 30.0
+limit_unavailable expected 0 observed 0.0
+Journey success at both samples
+Jobs list API volume 169.0 harness forwarded 163 mean server milliseconds 2.457

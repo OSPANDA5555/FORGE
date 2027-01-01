@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" font-family="Arial,sans-serif">
+<rect width="1040" height="490" fill="#f9fbfc"/>
+<text x="38" y="43" font-size="25" fill="#1c364b" text-anchor="start">HTTP response distribution</text>
+<text x="38" y="72" font-size="15" fill="#1c364b" text-anchor="start">Request counts · independent scale per row, includes retries and polling</text>
+<text x="715" y="44" font-size="16" fill="#166491" text-anchor="start">C · baseline</text>
+<text x="858" y="44" font-size="16" fill="#c05218" text-anchor="start">D · comparison</text>
+<text x="38" y="131" font-size="15" fill="#1c364b" text-anchor="start">2xx</text>
+<rect x="255" y="116" width="615.0" height="17" fill="#166491"/>
+<text x="882.0" y="130" font-size="15" fill="#1c364b" text-anchor="start">7,604.00</text>
+<rect x="255" y="138" width="327.47698579694895" height="17" fill="#c05218"/>
+<text x="594.476985796949" y="152" font-size="15" fill="#1c364b" text-anchor="start">4,049.00</text>
+<text x="38" y="203" font-size="15" fill="#1c364b" text-anchor="start">429 rate limit</text>
+<rect x="255" y="188" width="615.0" height="17" fill="#166491"/>
+<text x="882.0" y="202" font-size="15" fill="#1c364b" text-anchor="start">29.00</text>
+<rect x="255" y="210" width="615.0" height="17" fill="#c05218"/>
+<text x="882.0" y="224" font-size="15" fill="#1c364b" text-anchor="start">29.00</text>
+<text x="38" y="275" font-size="15" fill="#1c364b" text-anchor="start">Other 4xx</text>
+<rect x="255" y="260" width="0.0" height="17" fill="#166491"/>
+<text x="267.0" y="274" font-size="15" fill="#1c364b" text-anchor="start">0.00</text>
+<rect x="255" y="282" width="0.0" height="17" fill="#c05218"/>
+<text x="267.0" y="296" font-size="15" fill="#1c364b" text-anchor="start">0.00</text>
+<text x="38" y="347" font-size="15" fill="#1c364b" text-anchor="start">5xx</text>
+<rect x="255" y="332" width="0.0" height="17" fill="#166491"/>
+<text x="267.0" y="346" font-size="15" fill="#1c364b" text-anchor="start">0.00</text>
+<rect x="255" y="354" width="0.0" height="17" fill="#c05218"/>
+<text x="267.0" y="368" font-size="15" fill="#1c364b" text-anchor="start">0.00</text>
+<text x="38" y="419" font-size="15" fill="#1c364b" text-anchor="start">Transport errors</text>
+<rect x="255" y="404" width="0.0" height="17" fill="#166491"/>
+<text x="267.0" y="418" font-size="15" fill="#1c364b" text-anchor="start">0.00</text>
+<rect x="255" y="426" width="0.0" height="17" fill="#c05218"/>
+<text x="267.0" y="440" font-size="15" fill="#1c364b" text-anchor="start">0.00</text>
+</svg>

@@ -1,0 +1,1 @@
+2026-12-31T14:51:38.898+00:00 before {'forge_http_requests_total': 21.0, 'forge_http_request_duration_seconds_count': 21.0, 'forge_http_request_duration_seconds_sum': 0.270585206998021, 'edge_rate': 0.0, 'user_rate': 0.0, 'quota': 0.0, 'limit_unavailable': 0.0, 'waf_block': 0.0, 'authentication': 1.0, 'authorization': 0.0, 'hidden_or_missing': 1.0, 'journey': 1.0}

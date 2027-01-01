@@ -1,0 +1,6 @@
+Archive rows {'email': 5, 'prompt': 2} outside known fixture patterns {'email': 1, 'prompt': 0} outside example domains 1
+Archive rows {'email': 10, 'prompt': 4} outside known fixture patterns {'email': 1, 'prompt': 0} outside example domains 1
+Archive rows {'email': 12, 'prompt': 5} outside known fixture patterns {'email': 1, 'prompt': 0} outside example domains 1
+Archive rows {'email': 17, 'prompt': 8} outside known fixture patterns {'email': 1, 'prompt': 0} outside example domains 1
+Archive rows {'email': 26, 'prompt': 11} outside known fixture patterns {'email': 1, 'prompt': 0} outside example domains 1
+Private review needed. Unknown patterns alone do not establish real data.

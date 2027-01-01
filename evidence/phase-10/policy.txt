@@ -1,0 +1,22 @@
+Thu Dec 31 15:25:39 UTC 2026
+test_blocking_scan (test_policy.PolicyTests.test_blocking_scan) ... ok
+test_clean (test_policy.PolicyTests.test_clean) ... ok
+test_failed_regression (test_policy.PolicyTests.test_failed_regression) ... ok
+test_incomplete (test_policy.PolicyTests.test_incomplete) ... ok
+test_missing_scanner (test_policy.PolicyTests.test_missing_scanner) ... ok
+test_warning (test_policy.PolicyTests.test_warning) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+secrets 2026-12-31T15:25:42.871820+00:00 f15ea1b0e7a320d040ef02d87ffbbd561eb1d717 BLOCK {'SECRET': 1}
+PASS disposable history-only marker blocked, fictional repository
+Synthetic regression outcome failure
+gate 2026-12-31T15:25:42.915061+00:00 f15ea1b0e7a320d040ef02d87ffbbd561eb1d717 BLOCK
+Synthetic regression outcome skipped
+gate 2026-12-31T15:25:42.944735+00:00 f15ea1b0e7a320d040ef02d87ffbbd561eb1d717 BLOCK
+Synthetic regression outcome cancelled
+gate 2026-12-31T15:25:42.977973+00:00 f15ea1b0e7a320d040ef02d87ffbbd561eb1d717 BLOCK
+Synthetic regression outcome success
+gate 2026-12-31T15:25:43.012348+00:00 f15ea1b0e7a320d040ef02d87ffbbd561eb1d717 ELIGIBLE

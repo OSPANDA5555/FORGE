@@ -1,0 +1,19 @@
+# Measurement protocol
+
+Run the [local procedure](../../load_tests/README.md) serially. Each scenario gets distinct fictional users. The runner checks the loopback proxy binding, local Unix Docker context and test database, refuses overlapping invocations via a file lock and waits for prior active jobs to drain. Only fixed scenario names are accepted. The in-process Locust runner has no UI, distributed mode or target override. Proxies from the host environment and HTTP redirects are disabled.
+
+## Journey
+
+Before timing, create and log in each synthetic identity at least 1.15 seconds apart. Secrets stay in memory. Synthetic identifiers in the evidence are not credentials. Start one virtual user per session. Verify 100 total, zero reserved and 100 available. Wait at most 30 seconds for everyone to arrive. Send one logical job with a fresh random key. A 429 permits one retry after 2.2 seconds plus 250 ms per fixture index with the same key and prompt. No retry loop creates new jobs. Check the UUID and URL, then poll that UUID five seconds after each response. Renew long-running sessions through normal login before expiry. Check terminal credits. Stop each user after its single journey.
+
+Allow 180, 600, 2700 and 2700 seconds for A through D respectively, excluding fixture creation. These are fixed ceilings. Stop early when all users finish or three journeys error. Each HTTP request has a 10-second timeout. On abnormal exit inspect the isolated ledger and drain the queue before any retry. A timeout alone is not a job failure. Preserve incomplete evidence separately.
+
+The 1- and 10-user scenarios use the normal worker. In C and D a read-only test entry point replaces only the simulation duration draw. In the prefork parent a shared counter starts at zero. Each draw uses Random(11000 + index).randint(30,90). The worker still sleeps in real time. The scheduled sum for 50 draws is 2,971 seconds. The sequence is by draw order, not account. Recreate the worker before each comparison. Do not change the application image, rate limits, credentials policy, job price, resource caps or poll interval.
+
+## Interpretation
+
+- Use raw client wall timestamps for milliseconds and nearest-rank percentiles. Locust CSV also reports rounded histogram percentiles. Request rate divides all measured attempts by elapsed client time. Registration and initial login are excluded. Renewal, polling and retries are included. Record 429s as HTTP failures separately from 5xx, transport failures and failed jobs.
+- First-submit p95 and p99 include rejections. Accepted latency uses only 202s including retries. Launch spread is last minus first initial POST start. Peak overlap counts simultaneous client request intervals from start to response. It cannot establish simultaneous database execution.
+- Database creation to first start includes outbox, broker and scheduling time. First start to completion includes real sleep and any overhead or retries. Makespan spans earliest creation through last completion. Jobs per minute uses that interval. Wall time through final API balance includes polling lag.
+- Compare API job UUID, state and balances by owner with a read-only query for this scenario's exact synthetic prefix. Expect one allocation, one reservation and one settlement per success, zero releases on success and a net debit of ten per settlement. Separate duplicate job, ledger and outstanding-hold checks. Ownership and negative-path security tests also run in the regression gate.
+- Prometheus range samples include a short idle and recovery margin. Five-second samples can miss short peaks. Ready depth excludes active work. Docker stats use an independent loop with a 20-second pause plus collection overhead. Sum all project containers within a sample. CPU 100% denotes one core. Session counts exclude the observer. No per-lock wait or per-process busy-time profiler was installed.

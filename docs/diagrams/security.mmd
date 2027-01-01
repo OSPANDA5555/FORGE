@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph host["Local entry points · no Internet listener"]
+    b["Browser · in-memory bearer"] --> n["Nginx · CSP · size and rate limits"]
+    operator["Operator"] --> g["Authenticated Grafana"]
+  end
+  subgraph services["Private Compose services"]
+    n --> a["FastAPI · guard and JWT verification<br/>owner filters and quotas"]
+    a --> limits["Admission Redis"]
+    a --> app["forge_app · transaction identity"]
+    dispatch["forge_dispatch"] --> broker["Broker Redis"] --> worker["forge_worker"]
+    g --> p["Prometheus and security alerts"]
+    p -.->|"Scrape"| a
+    p -.-> monitor["forge_monitor · aggregates"]
+  end
+  subgraph data["PostgreSQL · no host port"]
+    app --> rls["Owner RLS · scoped routines"]
+    rls --> tables[("User records and job effects")]
+    dispatch --> outbox["Outbox routines"] --> tables
+    worker --> jobs["Fenced job routines"] --> tables
+    monitor --> snapshot["Operational snapshot"] --> tables
+    owner["forge_owner · migrations only"] --> tables
+  end
+  env["Private environment · scoped credentials"] -.-> services
+  env -.-> owner

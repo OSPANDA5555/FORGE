@@ -1,0 +1,23 @@
+setup src-2fc602e5c7bae1df project forge
+PASS migration 0002
+PASS internal readiness via application SQL role
+Serving http://127.0.0.1:8000
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+PASS auth, initial credits 100, POST /api/generate 202, foreign GET 404 fc2e594e-c734-4182-af33-59b24a2f9a22
+Job PENDING 0.02 seconds
+Job PROCESSING 2.03 seconds
+Job SUCCEEDED 80.64 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+{"timestamp": "2026-12-29T20:54:15.664091+00:00", "action": "setup", "version": "src-2fc602e5c7bae1df", "outcome": "passed", "smoke": "passed"}
+
+deploy src-b517b3751fccc402 project forge
+PASS migration 0002
+PASS internal readiness via application SQL role
+Serving http://127.0.0.1:8000
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+PASS auth, initial credits 100, POST /api/generate 202, foreign GET 404 0b03f39c-eafe-49e0-921f-3badbe0eade3
+Job PENDING 0.08 seconds
+Job PROCESSING 2.1 seconds
+Job SUCCEEDED 82.67 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+{"timestamp": "2026-12-29T20:57:19.902810+00:00", "action": "deploy", "version": "src-b517b3751fccc402", "outcome": "passed", "smoke": "passed"}

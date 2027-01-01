@@ -1,0 +1,33 @@
+PASS constraints | three account bounds, state, request key, ledger FK, one outcome
+PASS monitor detected inconsistent fixture in all three counters
+PASS distributed checks, 4 settlements, 3 releases plus one deliberately inconsistent fixture. No test tokens or service secrets in logs.
+PASS migration 0004
+Job SUCCEEDED 54.42 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+{"timestamp": "2026-12-31T14:05:28.709793+00:00", "action": "deploy", "version": "src-d07ffb30288d3cf3", "outcome": "passed", "smoke": "passed"}
+POST /api/auth/login 413 PASS
+GET /metrics 404 PASS
+GET /ready 404 PASS
+PASS migration, API, worker, dispatcher and exporter database credentials separated
+PASS limits healthy, PID 1 uid 999 networks ['admission'] private 
+PASS app healthy, PID 1 uid 10001 networks ['admission', 'database', 'edge', 'telemetry'] private 
+PASS proxy healthy, PID 1 uid 101 networks ['browser', 'edge'] published {'8080/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '8000'}]}
+PASS db healthy, PID 1 uid 70 networks ['database'] private 
+PASS exporter healthy, PID 1 uid 10001 networks ['broker', 'database', 'telemetry'] private 
+PASS prometheus healthy, PID 1 uid 65534 networks ['browser', 'telemetry'] private 
+PASS alertmanager healthy, PID 1 uid 65534 networks ['telemetry'] private 
+PASS grafana healthy, PID 1 uid 472 networks ['console', 'telemetry'] published {'3000/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '3000'}]}
+PASS journey healthy, PID 1 uid 1000 networks ['browser'] private 
+PASS worker healthy, PID 1 uid 10001 networks ['broker', 'database'] private 
+PASS dispatcher healthy, PID 1 uid 10001 networks ['broker', 'database'] private 
+PASS redis healthy, PID 1 uid 999 networks ['broker'] private 
+PASS TCP app to limits 6379 reachable
+PASS TCP app to db 5432 reachable
+PASS TCP app to redis 6379 blocked
+PASS TCP worker to redis 6379 reachable
+PASS TCP dispatcher to db 5432 reachable
+PASS TCP worker to proxy 8080 blocked
+PASS relative browser API and no configured secret in image metadata, frontend or sampled logs
+PASS 39 live PromQL queries, metric redaction and seven healthy rules
+PASS memory-only sign-in, empty local/session storage and cookies, logout and reload
+PASS same origin, served assets match source, sampled exposure checks

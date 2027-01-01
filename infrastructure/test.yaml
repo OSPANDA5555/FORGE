@@ -1,0 +1,6 @@
+services:
+  worker:
+    restart: "no"
+    environment:
+      FORGE_MODE: test
+      TEST_DELAY: "3"

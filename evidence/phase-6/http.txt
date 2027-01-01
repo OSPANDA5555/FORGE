@@ -1,0 +1,13 @@
+2026-12-31T08:32:10.336452+00:00 FORGE proxy checks
+GET /studio 200 PASS
+GET /health 200 PASS
+GET /api/auth/me 401 PASS
+OPTIONS /api/auth/login 405 PASS
+POST /api/auth/login 415 PASS
+POST /api/auth/login 413 PASS
+GET /metrics 404 PASS
+GET /ready 404 PASS
+GET /docs 404 PASS
+GET /redoc 404 PASS
+GET /openapi.json 404 PASS
+PASS CSP, framing, MIME, referrer, no-store, no cookies or cross-origin grant, JSON errors

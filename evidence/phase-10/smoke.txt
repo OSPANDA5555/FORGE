@@ -1,0 +1,8 @@
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+Job SUCCEEDED 4.06 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+journey-1  | {"timestamp":"2026-12-31T19:20:56.585Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":2065}
+journey-1  | {"timestamp":"2026-12-31T19:21:19.161Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":2574}
+journey-1  | {"timestamp":"2026-12-31T19:21:42.588Z","service":"journey","level":"INFO","event":"journey","stage":"tracked","duration_ms":3424}
+PASS restricted public routes, Grafana anonymous denial, authenticated dashboard matches source
+PASS 39 live PromQL queries, metric redaction and nine healthy rules

@@ -1,0 +1,46 @@
+Isolated test stack ready, 3-second simulation mode
+HTTP 202 publisher-crash 2ce0bfd2-cbbc-47c3-9ee8-bc0195540555 PENDING
+Cross-user GET returned 404
+Balance {'balance': 100, 'reserved': 10, 'available': 90}
+2ce0bfd2-cbbc-47c3-9ee8-bc0195540555 QUEUED attempts 0 None
+Publisher crash after send, claim expiry advanced, published twice
+2ce0bfd2-cbbc-47c3-9ee8-bc0195540555 SUCCEEDED attempts 1 None
+Balance {'balance': 90, 'reserved': 0, 'available': 90}
+HTTP 202 once d192638d-36bb-4daf-a8a9-e4a4b077bccf PENDING
+HTTP 202 permanent e816585e-8a13-4a93-b833-d9f77e090bb5 PENDING
+HTTP 202 exhaust 61aa424e-b81f-4f6f-b7fe-6f9c3e5f6ce6 PENDING
+Balance {'balance': 90, 'reserved': 30, 'available': 60}
+e816585e-8a13-4a93-b833-d9f77e090bb5 FAILED attempts 1 Simulation failed
+d192638d-36bb-4daf-a8a9-e4a4b077bccf SUCCEEDED attempts 2 None
+61aa424e-b81f-4f6f-b7fe-6f9c3e5f6ce6 FAILED attempts 3 Simulation retry limit reached
+Balance {'balance': 80, 'reserved': 0, 'available': 80}
+Permanent and exhausted failures each released 10 credits
+HTTP 202 worker-crash d36a90f9-509e-495e-bca6-4da032d80b99 PENDING
+d36a90f9-509e-495e-bca6-4da032d80b99 PROCESSING attempts 1 None
+Worker killed during PROCESSING
+{"timestamp": "2026-12-29T17:44:26.335106+00:00", "level": "INFO", "service": "reconcile", "event": "recovery", "request_id": "9dd94606-4b2e-4662-9825-aa00e7fcc83a", "job_id": "d36a90f9-509e-495e-bca6-4da032d80b99", "attempt": 1, "reason": "EXPIRED", "result": "DRY_RUN"}
+{"timestamp": "2026-12-29T17:44:26.335155+00:00", "level": "INFO", "service": "reconcile", "event": "scan_complete", "request_id": null, "job_id": null, "attempt": null, "count": 1, "dry_run": true}
+d36a90f9-509e-495e-bca6-4da032d80b99 PROCESSING attempts 1 None
+Balance {'balance': 80, 'reserved': 10, 'available': 70}
+{"timestamp": "2026-12-29T17:44:26.885802+00:00", "level": "INFO", "service": "reconcile", "event": "recovery", "request_id": "9dd94606-4b2e-4662-9825-aa00e7fcc83a", "job_id": "d36a90f9-509e-495e-bca6-4da032d80b99", "attempt": 1, "reason": "EXPIRED", "result": "RETRY"}
+{"timestamp": "2026-12-29T17:44:26.885850+00:00", "level": "INFO", "service": "reconcile", "event": "scan_complete", "request_id": null, "job_id": null, "attempt": null, "count": 1, "dry_run": false}
+d36a90f9-509e-495e-bca6-4da032d80b99 PROCESSING attempts 2 None
+Old lease completion rejected as STALE
+{"timestamp": "2026-12-29T17:44:29.117025+00:00", "level": "INFO", "service": "reconcile", "event": "scan_complete", "request_id": null, "job_id": null, "attempt": null, "count": 0, "dry_run": false}
+d36a90f9-509e-495e-bca6-4da032d80b99 SUCCEEDED attempts 2 None
+Balance {'balance': 70, 'reserved': 0, 'available': 70}
+Redis stopped
+HTTP 202 broker-down 7816734f-af88-48e0-838e-d9c5e148c786 PENDING
+7816734f-af88-48e0-838e-d9c5e148c786 PENDING attempts 0 None
+Balance {'balance': 70, 'reserved': 10, 'available': 60}
+Redis restarted, waiting for durable retry
+7816734f-af88-48e0-838e-d9c5e148c786 SUCCEEDED attempts 1 None
+Balance {'balance': 60, 'reserved': 0, 'available': 60}
+{"timestamp": "2026-12-29T17:44:34.177609+00:00", "level": "WARNING", "service": "dispatcher", "event": "publication_retry", "request_id": "c723324e-5c64-4abb-9339-8354557dfb17", "job_id": "7816734f-af88-48e0-838e-d9c5e148c786", "attempt": 1, "delay_seconds": 1.55}
+{"timestamp": "2026-12-29T17:44:10.003601+00:00", "level": "INFO", "service": "worker", "event": "ignored_delivery", "request_id": null, "job_id": "2ce0bfd2-cbbc-47c3-9ee8-bc0195540555", "attempt": null}
+{"timestamp": "2026-12-29T17:44:18.380809+00:00", "level": "INFO", "service": "worker", "event": "retry_scheduled", "request_id": "a53da1f3-8c92-49c0-abaf-762e4263cb1f", "job_id": "d192638d-36bb-4daf-a8a9-e4a4b077bccf", "attempt": 1, "delay_seconds": 1.16}
+{"timestamp": "2026-12-29T17:44:18.384038+00:00", "level": "INFO", "service": "worker", "event": "credits_released", "request_id": "466ead45-8465-4bc9-a8ac-3a00800840fd", "job_id": "e816585e-8a13-4a93-b833-d9f77e090bb5", "attempt": 1}
+{"timestamp": "2026-12-29T17:44:18.384414+00:00", "level": "INFO", "service": "worker", "event": "retry_scheduled", "request_id": "90bc8fa1-b5fa-43ad-aff0-39ed25c40c57", "job_id": "61aa424e-b81f-4f6f-b7fe-6f9c3e5f6ce6", "attempt": 1, "delay_seconds": 1.76}
+{"timestamp": "2026-12-29T17:44:20.209098+00:00", "level": "INFO", "service": "worker", "event": "retry_scheduled", "request_id": "90bc8fa1-b5fa-43ad-aff0-39ed25c40c57", "job_id": "61aa424e-b81f-4f6f-b7fe-6f9c3e5f6ce6", "attempt": 2, "delay_seconds": 3.16}
+{"timestamp": "2026-12-29T17:44:23.753610+00:00", "level": "INFO", "service": "worker", "event": "credits_released", "request_id": "90bc8fa1-b5fa-43ad-aff0-39ed25c40c57", "job_id": "61aa424e-b81f-4f6f-b7fe-6f9c3e5f6ce6", "attempt": 3}
+PASS distributed checks, 4 settlements and 2 releases. No test tokens or service secrets in logs.

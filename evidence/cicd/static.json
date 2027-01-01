@@ -1,0 +1,57 @@
+{
+  "utc": "2027-01-01T09:06:51.924200+00:00",
+  "revision": "src-b21a9d5bdb1ce948",
+  "summary": "WARN {'MEDIUM': 5, 'LOW': 2}",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "decision": "warning",
+      "rule": "B104",
+      "path": "backend/app/main.py",
+      "line": 31
+    },
+    {
+      "severity": "MEDIUM",
+      "decision": "warning",
+      "rule": "B608",
+      "path": "backend/migrations/versions/0004_authority.py",
+      "line": 28
+    },
+    {
+      "severity": "MEDIUM",
+      "decision": "warning",
+      "rule": "B608",
+      "path": "backend/migrations/versions/0004_authority.py",
+      "line": 107
+    },
+    {
+      "severity": "MEDIUM",
+      "decision": "warning",
+      "rule": "B104",
+      "path": "monitoring/exporter.py",
+      "line": 81
+    },
+    {
+      "severity": "MEDIUM",
+      "decision": "warning",
+      "rule": "B108",
+      "path": "worker/dispatch.py",
+      "line": 59
+    },
+    {
+      "severity": "LOW",
+      "decision": "warning",
+      "rule": "B311",
+      "path": "worker/runtime.py",
+      "line": 25
+    },
+    {
+      "severity": "LOW",
+      "decision": "warning",
+      "rule": "B311",
+      "path": "worker/tasks.py",
+      "line": 41
+    }
+  ],
+  "tool": "bandit 1.9.4"
+}

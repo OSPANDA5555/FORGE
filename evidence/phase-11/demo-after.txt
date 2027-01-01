@@ -1,0 +1,16 @@
+Fri Jan  1 02:01:03 UTC 2027
+       0
+  "current": "src-b21a9d5bdb1ce948",
+PASS internal readiness via application SQL role
+alertmanager healthy
+app healthy
+db healthy
+dispatcher healthy
+exporter healthy
+grafana healthy
+journey healthy
+limits healthy
+prometheus healthy
+proxy healthy
+redis healthy
+worker healthy

@@ -1,0 +1,29 @@
+{"timestamp": "2026-12-31T14:06:10+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:43+00:00", "event": "edge_rate", "status": 429}
+{"timestamp": "2026-12-31T14:06:10.223739+00:00", "event": "http_response", "security": "waf_block", "rule": "active_markup", "status": 403}
+{"timestamp": "2026-12-31T14:06:10.287576+00:00", "event": "http_response", "security": "hidden_or_missing", "rule": null, "status": 404}
+{"timestamp": "2026-12-31T14:06:10.292362+00:00", "event": "http_response", "security": "quota", "rule": null, "status": 429}
+{"timestamp": "2026-12-31T14:06:10.326267+00:00", "event": "http_response", "security": "user_rate", "rule": null, "status": 429}
+{"timestamp": "2026-12-31T14:06:10.328413+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:10.330499+00:00", "event": "http_response", "security": "waf_block", "rule": "active_markup", "status": 403}
+{"timestamp": "2026-12-31T14:06:43.510553+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.512447+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.514531+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.516456+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.518491+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.520128+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.522749+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.524373+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.526109+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.527753+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.529398+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.530907+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.532483+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.534003+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.535422+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.537280+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.539100+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.540804+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.542308+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:43.543994+00:00", "event": "http_response", "security": "authentication", "rule": null, "status": 401}
+{"timestamp": "2026-12-31T14:06:45.991288+00:00", "event": "http_response", "security": "limit_unavailable", "rule": null, "status": 503}

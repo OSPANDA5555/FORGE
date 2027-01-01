@@ -1,0 +1,19 @@
+flowchart TB
+  browser["Browser · Studio JS"] -->|"Loopback 8000"| proxy["Nginx · static frontend<br/>body and IP limits"]
+  proxy -->|"Same-origin API"| api["FastAPI · request inspection<br/>JWT and owner checks"]
+  api -->|"Atomic reservation"| db[("PostgreSQL<br/>jobs · accounts · ledger · outbox")]
+  api --> limits[("Redis · admission counters")]
+  db -->|"Claim outbox event"| dispatcher["Dispatcher"]
+  dispatcher -->|"Publish job ID"| broker[("Redis · Celery broker")]
+  broker --> worker["Celery worker<br/>30 to 90 second simulation"]
+  worker -->|"Claim and finish"| db
+    journey["Playwright journey"] -->|"Check Studio"| proxy
+    exporter["State exporter"] --> db
+    exporter --> broker
+    prom["Prometheus · 5s"] -.-> exporter
+    prom -.-> journey
+    prom -.-> api
+    graf["Grafana · loopback 3000"] --> prom
+    prom --> am["Alertmanager"] -->|"Local notification"| exporter
+  ci["GitHub Actions definition<br/>local checks verified"] -.->|"Manual promotion"| release["Compose release scripts"]
+  release -.-> proxy

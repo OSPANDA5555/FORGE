@@ -1,0 +1,42 @@
+PASS restricted public routes, Grafana anonymous denial, authenticated dashboard matches source
+UP ['alertmanager', 'api', 'journey', 'state']
+PASS Target availability 100 * sum(up) / 4 finite samples 121
+PASS Studio journey 100 * forge_journey_success and (time() - forge_journey_last_check_seconds < 60) finite samples 110
+PASS Waiting in Redis forge_queue_depth finite samples 105
+PASS Credit integrity violations forge_credit_invariant_violations finite samples 105
+PASS API traffic · requests per second sum(rate(forge_http_requests_total{route!="/ready"}[1m])) finite samples 115
+PASS HTTP server errors 100 * (sum(rate(forge_http_requests_total{route!="/ready",status=~"5.."}[1m])) or 0 * sum(rate(forge_http_requests_total{route!="/ready"}[1m]))) / (sum(rate(forge_http_requests_total{route!="/ready"}[1m])) > 0) finite samples 96
+PASS API latency · time to headers histogram_quantile(0.50, sum by (le) (rate(forge_http_request_duration_seconds_bucket{route!="/ready"}[1m]))) finite samples 96
+PASS API latency · time to headers histogram_quantile(0.95, sum by (le) (rate(forge_http_request_duration_seconds_bucket{route!="/ready"}[1m]))) finite samples 96
+PASS API latency · time to headers histogram_quantile(0.99, sum by (le) (rate(forge_http_request_duration_seconds_bucket{route!="/ready"}[1m]))) finite samples 96
+PASS Generation submission success 100 * sum(rate(forge_generation_submissions_total{result="accepted"}[1m])) / (sum(rate(forge_generation_submissions_total[1m])) > 0) finite samples 89
+PASS Terminal jobs per minute 60 * rate(forge_jobs_completed_total[1m]) finite samples 121
+PASS Terminal jobs per minute 60 * rate(forge_jobs_failed_total[1m]) finite samples 121
+PASS Job failure rate 100 * rate(forge_jobs_failed_total[1m]) / ((rate(forge_jobs_completed_total[1m]) + rate(forge_jobs_failed_total[1m])) > 0) finite samples 30
+PASS Queue depth · ready messages forge_queue_depth finite samples 105
+PASS Active and waiting jobs forge_jobs_processing finite samples 105
+PASS Active and waiting jobs forge_jobs_queued finite samples 105
+PASS Active and waiting jobs forge_jobs_pending finite samples 105
+PASS Worker and dispatcher · heartbeat age forge_worker_heartbeat_age_seconds finite samples 105
+PASS Worker and dispatcher · heartbeat age forge_dispatcher_heartbeat_age_seconds finite samples 105
+PASS Job duration · mean including retries rate(forge_job_duration_seconds_total[1m]) / (rate(forge_job_durations_total[1m]) > 0) finite samples 30
+PASS Outbox backlog forge_outbox_pending finite samples 105
+PASS Reconciliation activity forge_reconciliation_candidates finite samples 105
+PASS Reconciliation activity 60 * rate(forge_reconciliation_calls_total[1m]) finite samples 121
+PASS Reconciliation activity forge_expired_leases finite samples 105
+PASS Credit integrity · ledger checks forge_credit_invariant_violations finite samples 105
+PASS Credit integrity · ledger checks forge_credit_abandoned_reservations finite samples 105
+PASS Journey checks per minute 60 * rate(forge_journey_checks_total{result="success"}[1m]) finite samples 121
+PASS Journey checks per minute 60 * rate(forge_journey_checks_total{result="failure"}[1m]) finite samples 121
+PASS Credit effects per minute 60 * rate(forge_credit_settlements_total[1m]) finite samples 121
+PASS Credit effects per minute 60 * rate(forge_credit_releases_total[1m]) finite samples 121
+PASS Credit effects per minute 60 * rate(forge_credit_reservation_failures_total[1m]) finite samples 121
+PASS Security · traffic limits forge_security_events_total{reason="edge_rate"} finite samples 107
+PASS Security · traffic limits forge_security_events_total{reason="user_rate"} finite samples 107
+PASS Security · traffic limits forge_security_events_total{reason="quota"} finite samples 107
+PASS Security · firewall and availability forge_security_events_total{reason="waf_block"} finite samples 107
+PASS Security · firewall and availability forge_security_events_total{reason="limit_unavailable"} finite samples 107
+PASS Security · access decisions forge_security_events_total{reason="authentication"} finite samples 107
+PASS Security · access decisions forge_security_events_total{reason="authorization"} finite samples 107
+PASS Security · access decisions forge_security_events_total{reason="hidden_or_missing"} finite samples 107
+PASS 39 live PromQL queries, metric redaction and nine healthy rules

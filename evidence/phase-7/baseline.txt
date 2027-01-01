@@ -1,0 +1,5 @@
+============================== 62 passed in 5.77s ==============================
+PASS distributed checks, 4 settlements, 3 releases plus one deliberately inconsistent fixture. No test tokens or service secrets in logs.
+PASS 31 live PromQL queries, metric redaction and seven healthy rules
+PASS same origin, served assets match source, sampled exposure checks
+PASS one settlement, 90 total, 0 reserved, 90 available

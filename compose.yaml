@@ -1,0 +1,288 @@
+x-service: &service
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  mem_limit: 512m
+  cpus: 1.0
+  pids_limit: 128
+  stop_grace_period: 25s
+
+services:
+  proxy:
+    <<: *service
+    image: ${COMPOSE_PROJECT_NAME}-proxy:${FORGE_VERSION:-dev}
+    build: {context: ., target: proxy}
+    networks: [edge, browser]
+    ports: ["127.0.0.1:${FORGE_PORT:-8000}:8080"]
+    depends_on:
+      app: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/studio"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+  db:
+    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+    networks: [database]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 1.5
+    stop_grace_period: 60s
+    environment:
+      WORKER_PASSWORD: ${WORKER_PASSWORD:?run scripts/setup.py}
+      DISPATCH_PASSWORD: ${DISPATCH_PASSWORD:?run scripts/setup.py}
+      MONITOR_PASSWORD: ${MONITOR_PASSWORD:?run scripts/setup.py}
+      POSTGRES_DB: ${FORGE_DB:-forge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/setup.py}
+      MIGRATION_PASSWORD: ${MIGRATION_PASSWORD:?missing migration password}
+      APP_PASSWORD: ${APP_PASSWORD:?missing app password}
+    volumes:
+      - ./infrastructure/roles.sql:/docker-entrypoint-initdb.d/roles.sql:ro
+      - data:/var/lib/postgresql/data
+      - ./infrastructure/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *service
+    restart: "no"
+    networks: [database]
+    image: ${COMPOSE_PROJECT_NAME}-migrate:${FORGE_VERSION:-dev}
+    build: {context: ., target: migrate}
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      FORGE_DB: ${FORGE_DB:-forge}
+      MIGRATION_PASSWORD: ${MIGRATION_PASSWORD}
+    command: ["alembic", "upgrade", "head"]
+  app:
+    <<: *service
+    image: ${COMPOSE_PROJECT_NAME}-app:${FORGE_VERSION:-dev}
+    build: {context: ., target: api}
+    networks: [edge, database, telemetry, admission]
+    depends_on:
+      limits: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    environment: &runtime
+      ACTIVE_JOB_LIMIT: ${ACTIVE_JOB_LIMIT:-5}
+      LIMIT_PASSWORD: ${LIMIT_PASSWORD:?run scripts/setup.py}
+      FORGE_DB: ${FORGE_DB:-forge}
+      APP_PASSWORD: ${APP_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?missing signing secret}
+      FORGE_METRICS: "1"
+      FORGE_LOG_LEVEL: ${FORGE_LOG_LEVEL:-INFO}
+  limits:
+    <<: *service
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    networks: [admission]
+    user: redis
+    mem_limit: 128m
+    tmpfs: ["/tmp:size=4m,mode=1777", "/data:size=4m,mode=1777"]
+    environment:
+      LIMIT_PASSWORD: ${LIMIT_PASSWORD}
+    command:
+      - sh
+      - -ec
+      - |
+        umask 077
+        printf 'user default on >%s -@all +ping +hello +client|setinfo +eval +incr +expire +ttl ~generate:*\n' "$$LIMIT_PASSWORD" > /tmp/limits.conf
+        exec redis-server /tmp/limits.conf --save "" --appendonly no --maxmemory 32mb --maxmemory-policy noeviction
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$LIMIT_PASSWORD redis-cli ping | grep -q PONG"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+  redis:
+    <<: *service
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    networks: [broker]
+    environment:
+      OBSERVER_PASSWORD: ${OBSERVER_PASSWORD:?run scripts/setup.py}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?run scripts/setup.py}
+    command:
+      - sh
+      - -ec
+      - |
+        umask 077
+        printf 'requirepass "%s"\n' "$$REDIS_PASSWORD" > /tmp/forge.conf
+        printf 'user monitor on >%s -@all +llen +get +hello +client|setinfo ~forge ~pulse:worker ~pulse:dispatcher\n' "$$OBSERVER_PASSWORD" >> /tmp/forge.conf
+        exec redis-server /tmp/forge.conf --appendonly yes --appendfsync everysec --maxmemory-policy noeviction
+    user: redis
+    volumes: [broker:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep -q PONG"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  worker:
+    <<: *service
+    image: ${COMPOSE_PROJECT_NAME}-queue:${FORGE_VERSION:-dev}
+    mem_limit: 768m
+    networks: [database, broker]
+    build:
+      context: .
+      target: queue
+    depends_on: &ready
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    environment:
+      <<: &broker
+        REDIS_HOST: ${REDIS_HOST:-redis}
+        REDIS_PORT: ${REDIS_PORT:-6379}
+        REDIS_PASSWORD: ${REDIS_PASSWORD}
+        FORGE_DB: ${FORGE_DB:-forge}
+      WORKER_PASSWORD: ${WORKER_PASSWORD}
+      SIMULATION_MIN: ${SIMULATION_MIN:-30}
+      SIMULATION_MAX: ${SIMULATION_MAX:-90}
+    command: ["celery", "-A", "worker.tasks:celery", "worker", "--loglevel=WARNING", "--concurrency=${WORKER_CONCURRENCY:-2}", "--without-gossip", "--without-mingle"]
+    stop_grace_period: 130s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A worker.tasks:celery inspect ping -d celery@$$HOSTNAME -t 4 | grep -q pong"]
+      interval: 8s
+      timeout: 10s
+      retries: 4
+  dispatcher:
+    <<: *service
+    networks: [database, broker]
+    image: ${COMPOSE_PROJECT_NAME}-queue:${FORGE_VERSION:-dev}
+    pull_policy: never
+    depends_on: *ready
+    environment:
+      <<: *broker
+      DISPATCH_PASSWORD: ${DISPATCH_PASSWORD}
+    command: ["python", "-m", "worker.dispatch"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/tmp/pulse').st_mtime < 45"]
+      interval: 10s
+      timeout: 3s
+      retries: 4
+  exporter:
+    <<: *service
+    image: ${COMPOSE_PROJECT_NAME}-exporter:${FORGE_VERSION:-dev}
+    build: {context: ., target: exporter}
+    networks: [database, broker, telemetry]
+    environment:
+      FORGE_DB: ${FORGE_DB:-forge}
+      MONITOR_PASSWORD: ${MONITOR_PASSWORD}
+      OBSERVER_PASSWORD: ${OBSERVER_PASSWORD}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9101/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+  journey:
+    <<: *service
+    image: ${COMPOSE_PROJECT_NAME}-journey:${FORGE_VERSION:-dev}
+    build: {context: ., target: journey}
+    init: true
+    mem_limit: 768m
+    pids_limit: 256
+    tmpfs: ["/tmp:size=192m,mode=1777"]
+    networks: [browser]
+    environment:
+      JOURNEY_PASSWORD: ${JOURNEY_PASSWORD:?run scripts/setup.py}
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:9102/metrics"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+  prometheus:
+    <<: *service
+    labels: {forge.monitor-config: "${FORGE_MONITOR_CONFIG:-dev}"}
+    image: prom/prometheus:v3.13.7@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9
+    networks: [telemetry, browser]
+    volumes:
+      - metrics:/prometheus
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus",
+              "--storage.tsdb.retention.time=7d", "--storage.tsdb.retention.size=512MB"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  alertmanager:
+    <<: *service
+    labels: {forge.monitor-config: "${FORGE_MONITOR_CONFIG:-dev}"}
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+    networks: [telemetry]
+    volumes:
+      - alerts:/alertmanager
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager", "--cluster.listen-address="]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:9093/-/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+  grafana:
+    <<: *service
+    labels: {forge.monitor-config: "${FORGE_MONITOR_CONFIG:-dev}"}
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+    networks: [telemetry, console]
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: operator
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:?run scripts/setup.py}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/forge/overview.json
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboards:/etc/forge:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 18
+  tests:
+    networks: [database, broker, admission]
+    profiles: [test]
+    build:
+      context: .
+      target: tests
+    environment:
+      <<: [*runtime, *broker]
+      FORGE_METRICS: "0"
+      MONITOR_PASSWORD: ${MONITOR_PASSWORD}
+      OBSERVER_PASSWORD: ${OBSERVER_PASSWORD}
+      DISPATCH_PASSWORD: ${DISPATCH_PASSWORD}
+      WORKER_PASSWORD: ${WORKER_PASSWORD}
+      SIMULATION_MIN: ${SIMULATION_MIN:-30}
+      SIMULATION_MAX: ${SIMULATION_MAX:-90}
+    command: ["python", "-m", "pytest", "-v", "-rP", "-p", "no:cacheprovider", "--tb=short"]
+volumes:
+  metrics:
+  alerts:
+  grafana:
+  broker:
+  data:
+
+networks:
+  admission: {internal: true}
+  telemetry: {internal: true}
+  browser: {internal: true}
+  console: {}
+  edge: {}
+  database:
+    internal: true
+  broker:
+    internal: true

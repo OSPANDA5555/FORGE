@@ -1,0 +1,20 @@
+Fri Jan  1 00:35:09 UTC 2027
+alertmanager healthy
+app healthy
+db healthy
+dispatcher healthy
+exporter healthy
+grafana healthy
+journey healthy
+limits healthy
+prometheus healthy
+proxy healthy
+redis healthy
+worker healthy
+  "current": "src-b21a9d5bdb1ce948",
+  "prior_verified": "src-aa8d7cf80f6fa0e3",
+  "verified": "src-b21a9d5bdb1ce948",
+PASS internal readiness via application SQL role
+PASS restricted public routes, Grafana anonymous denial, authenticated dashboard matches source
+UP ['alertmanager', 'api', 'journey', 'state']
+PASS 39 live PromQL queries, metric redaction and nine healthy rules

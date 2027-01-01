@@ -1,0 +1,29 @@
+RuntimeError: Expected HTTP metric increase
+PASS 31 live PromQL queries, metric redaction and seven healthy rules
+2026-12-31T08:56:00.054+00:00 A HTTP 202 counter 3.0 to 4.0 completed 2.0 to 3.0
+2026-12-31T08:56:32.279+00:00 WorkerUnavailable FIRING observed by 1s polling
+2026-12-31T08:56:32.301+00:00 QueueBacklogGrowing FIRING observed by 1s polling
+2026-12-31T08:56:56.700+00:00 WorkerUnavailable INACTIVE observed by 1s polling
+2026-12-31T08:56:56.703+00:00 QueueBacklogGrowing INACTIVE observed by 1s polling
+2026-12-31T08:57:07.286+00:00 HighGenerationFailureRate FIRING observed by 1s polling
+2026-12-31T08:57:07.359+00:00 B failed total 0.0 to 4.0 released 4.0 depth 0.0
+2026-12-31T08:57:54.024+00:00 HighGenerationFailureRate INACTIVE observed by 1s polling
+2026-12-31T08:59:07.105+00:00 GenerationJourneyFailed FIRING observed by 1s polling
+2026-12-31T08:59:07.124+00:00 detection 68.53 seconds from switch start, /health 200
+2026-12-31T08:59:57.114+00:00 GenerationJourneyFailed INACTIVE observed by 1s polling
+2026-12-31T08:59:57.123+00:00 PASS restored normal service, zero active alerts and zero invariant violations
+PASS 31 live PromQL queries, metric redaction and seven healthy rules
+FORGE operation stopped: frontend contains an absolute loopback API URL
+PASS invalid API URL rejected. Restoring verified release src-7044a55357668e59
+PASS prior image IDs and database schema 0004
+PASS rollback to src-7044a55357668e59
+Snapshot accounts|balance|reserved|jobs|ledger|outbox 6|560|0|8|22|8
+readiness 200 liveness 200
+PASS API restart 6|560|0|8|22|8
+readiness 200 liveness 200
+readiness 200 liveness 200
+PASS redis restarted
+readiness 503 liveness 200
+readiness 200 liveness 200
+PASS db restarted
+PASS persistent records 6|560|0|8|22|8

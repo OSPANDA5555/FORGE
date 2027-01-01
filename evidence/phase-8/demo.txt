@@ -1,0 +1,3 @@
+2026-12-31T14:06:31.936999+00:00 Authentication required 401 | inert markup rejected 403
+2026-12-31T14:06:31.987495+00:00 14 invalid forms, varying forwarded identity headers [422, 422, 422, 422, 422, 422, 422, 422, 422, 429, 429, 429, 429, 429]
+2026-12-31T14:06:34.106982+00:00 Retry-After positive | after 2.1 s validation resumed 422

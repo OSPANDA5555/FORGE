@@ -1,0 +1,18 @@
+2026-12-31T20:10:05.216391+00:00 Local FORGE src-b21a9d5bdb1ce948
+Previous release src-d07ffb30288d3cf3
+alertmanager   healthy         Compose digest verified   restarts 0
+app            healthy         scan ID verified          restarts 0
+db             healthy         Compose digest verified   restarts 0
+dispatcher     healthy         scan ID verified          restarts 0
+exporter       healthy         scan ID verified          restarts 0
+grafana        healthy         Compose digest verified   restarts 0
+journey        healthy         scan ID verified          restarts 0
+limits         healthy         Compose digest verified   restarts 0
+migrate        completed (0)   scan ID verified          restarts 0
+prometheus     healthy         Compose digest verified   restarts 0
+proxy          healthy         scan ID verified          restarts 0
+redis          healthy         Compose digest verified   restarts 0
+worker         healthy         scan ID verified          restarts 0
+PASS 12 healthy long-running services, schema 0004, original forge_data volume
+Rows users jobs ledger 35|14|63
+Active jobs 0

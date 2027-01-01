@@ -1,0 +1,20 @@
+repository 2026-12-31T19:29:19.933219+00:00 src-eaa0c46e552e47ee PASS Python, environment, workflow and alert rules
+secrets 2026-12-31T19:29:21.216440+00:00 src-eaa0c46e552e47ee PASS {}
+dependencies 2026-12-31T19:29:23.970663+00:00 src-eaa0c46e552e47ee PASS {}
+static 2026-12-31T19:29:24.543189+00:00 src-eaa0c46e552e47ee WARN {'MEDIUM': 5, 'LOW': 2}
+regression 2026-12-31T19:37:43.247804+00:00 src-eaa0c46e552e47ee PASS {'security/phase9': 7, 'security/ci': 6, 'pytest': 74, 'integration': 'passed', 'edge-check': 'passed'}, 0 failed, 0 skipped
+Built sha256:5b473ede2f98493b10ef60fa872fb2696f7ba99b609d1f9d21096a77e741a347  [forge-check-api]
+Built sha256:fc1838ff32b941cef459c299b6967e42a2d73670f33acaa91e78c4594c94604f  [forge-check-queue]
+Built sha256:7d33ccac27940c3faa7cda87d7b76dc4437565233bbd8f2b8489ed82fb719ab7  [forge-check-proxy]
+Built sha256:48d5669b712d35e6d087d47fbbcced420c73ee62827f299c9f392565de9dfeae  [forge-check-migrate]
+Built sha256:fa54ad94c73707df8c0c8866fc2867ea2bf9a9807e51d84cc9022e743639114a  [forge-check-exporter]
+Built sha256:ecbed9e026e52f890341ec6144e0d0caa78f7fcdfda992406853d205a31f8b8c  [forge-check-journey]
+build 2026-12-31T19:37:55.061004+00:00 src-eaa0c46e552e47ee 6 runtime targets, browser launched
+forge-check-api findings 3
+forge-check-queue findings 3
+forge-check-proxy findings 0
+forge-check-migrate findings 3
+forge-check-exporter findings 3
+forge-check-journey findings 0
+containers 2026-12-31T19:38:09.958258+00:00 src-eaa0c46e552e47ee BLOCK {'HIGH': 4, 'MEDIUM': 4, 'LOW': 4}
+gate 2026-12-31T19:38:10.031914+00:00 src-eaa0c46e552e47ee BLOCK

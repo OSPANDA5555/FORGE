@@ -1,0 +1,6 @@
+SERVICE      STATUS                        PORTS
+app          Up About a minute (healthy)   127.0.0.1:8000->8000/tcp
+db           Up 3 minutes (healthy)        5432/tcp
+dispatcher   Up 2 minutes (healthy)        
+redis        Up 3 minutes (healthy)        6379/tcp
+worker       Up 2 minutes (healthy)        

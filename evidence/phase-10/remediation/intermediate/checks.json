@@ -1,0 +1,258 @@
+{
+  "regression": {
+    "utc": "2026-12-31T19:37:43.247804+00:00",
+    "revision": "src-eaa0c46e552e47ee",
+    "summary": "PASS {'security/phase9': 7, 'security/ci': 6, 'pytest': 74, 'integration': 'passed', 'edge-check': 'passed'}, 0 failed, 0 skipped"
+  },
+  "dependencies": {
+    "utc": "2026-12-31T19:29:23.970663+00:00",
+    "revision": "src-eaa0c46e552e47ee",
+    "summary": "PASS {}",
+    "findings": [],
+    "python": [
+      37,
+      15
+    ],
+    "node": 1,
+    "tool": [
+      "pip-audit 2.10.1",
+      "11.19.0"
+    ]
+  },
+  "static": {
+    "utc": "2026-12-31T19:29:24.543189+00:00",
+    "revision": "src-eaa0c46e552e47ee",
+    "summary": "WARN {'MEDIUM': 5, 'LOW': 2}",
+    "findings": [
+      {
+        "severity": "MEDIUM",
+        "decision": "warning",
+        "rule": "B104",
+        "path": "backend/app/main.py",
+        "line": 31
+      },
+      {
+        "severity": "MEDIUM",
+        "decision": "warning",
+        "rule": "B608",
+        "path": "backend/migrations/versions/0004_authority.py",
+        "line": 28
+      },
+      {
+        "severity": "MEDIUM",
+        "decision": "warning",
+        "rule": "B608",
+        "path": "backend/migrations/versions/0004_authority.py",
+        "line": 107
+      },
+      {
+        "severity": "MEDIUM",
+        "decision": "warning",
+        "rule": "B104",
+        "path": "monitoring/exporter.py",
+        "line": 81
+      },
+      {
+        "severity": "MEDIUM",
+        "decision": "warning",
+        "rule": "B108",
+        "path": "worker/dispatch.py",
+        "line": 59
+      },
+      {
+        "severity": "LOW",
+        "decision": "warning",
+        "rule": "B311",
+        "path": "worker/runtime.py",
+        "line": 25
+      },
+      {
+        "severity": "LOW",
+        "decision": "warning",
+        "rule": "B311",
+        "path": "worker/tasks.py",
+        "line": 41
+      }
+    ],
+    "tool": "bandit 1.9.4"
+  },
+  "gate": {
+    "utc": "2026-12-31T19:38:10.031914+00:00",
+    "revision": "src-eaa0c46e552e47ee",
+    "summary": "BLOCK",
+    "outcomes": {
+      "repository": "success",
+      "secrets": "success",
+      "dependencies": "success",
+      "static": "success",
+      "regression": "success",
+      "containers": "failure"
+    }
+  },
+  "repository": {
+    "utc": "2026-12-31T19:29:19.933219+00:00",
+    "revision": "src-eaa0c46e552e47ee",
+    "summary": "PASS Python, environment, workflow and alert rules",
+    "tool": "1.7.12",
+    "prometheus": "prom/prometheus:v3.13.7@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9"
+  },
+  "secrets": {
+    "utc": "2026-12-31T19:29:21.216440+00:00",
+    "revision": "src-eaa0c46e552e47ee",
+    "summary": "PASS {}",
+    "findings": [],
+    "commits": 0,
+    "files": 346,
+    "tool": "8.30.1"
+  },
+  "containers": {
+    "utc": "2026-12-31T19:38:09.958258+00:00",
+    "revision": "src-eaa0c46e552e47ee",
+    "summary": "BLOCK {'HIGH': 4, 'MEDIUM': 4, 'LOW': 4}",
+    "findings": [
+      {
+        "severity": "HIGH",
+        "decision": "block",
+        "image": "forge-check-api:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "CVE-2025-47273",
+        "fixed": "78.1.1",
+        "status": "open"
+      },
+      {
+        "severity": "MEDIUM",
+        "decision": "warning",
+        "image": "forge-check-api:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "CVE-2026-59890",
+        "fixed": "83.0.0",
+        "status": "open"
+      },
+      {
+        "severity": "LOW",
+        "decision": "warning",
+        "image": "forge-check-api:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "GHSA-xmj3-9gf7-h52w",
+        "fixed": "84.1.0",
+        "status": "open"
+      },
+      {
+        "severity": "HIGH",
+        "decision": "block",
+        "image": "forge-check-queue:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "CVE-2025-47273",
+        "fixed": "78.1.1",
+        "status": "open"
+      },
+      {
+        "severity": "MEDIUM",
+        "decision": "warning",
+        "image": "forge-check-queue:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "CVE-2026-59890",
+        "fixed": "83.0.0",
+        "status": "open"
+      },
+      {
+        "severity": "LOW",
+        "decision": "warning",
+        "image": "forge-check-queue:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "GHSA-xmj3-9gf7-h52w",
+        "fixed": "84.1.0",
+        "status": "open"
+      },
+      {
+        "severity": "HIGH",
+        "decision": "block",
+        "image": "forge-check-migrate:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "CVE-2025-47273",
+        "fixed": "78.1.1",
+        "status": "open"
+      },
+      {
+        "severity": "MEDIUM",
+        "decision": "warning",
+        "image": "forge-check-migrate:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "CVE-2026-59890",
+        "fixed": "83.0.0",
+        "status": "open"
+      },
+      {
+        "severity": "LOW",
+        "decision": "warning",
+        "image": "forge-check-migrate:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "GHSA-xmj3-9gf7-h52w",
+        "fixed": "84.1.0",
+        "status": "open"
+      },
+      {
+        "severity": "HIGH",
+        "decision": "block",
+        "image": "forge-check-exporter:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "CVE-2025-47273",
+        "fixed": "78.1.1",
+        "status": "open"
+      },
+      {
+        "severity": "MEDIUM",
+        "decision": "warning",
+        "image": "forge-check-exporter:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "CVE-2026-59890",
+        "fixed": "83.0.0",
+        "status": "open"
+      },
+      {
+        "severity": "LOW",
+        "decision": "warning",
+        "image": "forge-check-exporter:src-eaa0c46e552e47ee",
+        "package": "setuptools",
+        "installed": "70.3.0",
+        "advisory": "GHSA-xmj3-9gf7-h52w",
+        "fixed": "84.1.0",
+        "status": "open"
+      }
+    ],
+    "images": {
+      "forge-check-api": "sha256:5b473ede2f98493b10ef60fa872fb2696f7ba99b609d1f9d21096a77e741a347",
+      "forge-check-queue": "sha256:fc1838ff32b941cef459c299b6967e42a2d73670f33acaa91e78c4594c94604f",
+      "forge-check-proxy": "sha256:7d33ccac27940c3faa7cda87d7b76dc4437565233bbd8f2b8489ed82fb719ab7",
+      "forge-check-migrate": "sha256:48d5669b712d35e6d087d47fbbcced420c73ee62827f299c9f392565de9dfeae",
+      "forge-check-exporter": "sha256:fa54ad94c73707df8c0c8866fc2867ea2bf9a9807e51d84cc9022e743639114a",
+      "forge-check-journey": "sha256:ecbed9e026e52f890341ec6144e0d0caa78f7fcdfda992406853d205a31f8b8c"
+    },
+    "unique": 6,
+    "tool": "Version: 0.77.0\nVulnerability DB:\n  Version: 2\n  UpdatedAt: 2026-12-31 07:08:14.143578721 +0000 UTC\n  NextUpdate: 2027-01-01 07:08:14.1435781 +0000 UTC\n  DownloadedAt: 2026-12-31 15:14:53.510758 +0000 UTC"
+  },
+  "build": {
+    "utc": "2026-12-31T19:37:55.061004+00:00",
+    "revision": "src-eaa0c46e552e47ee",
+    "images": {
+      "forge-check-api": "sha256:5b473ede2f98493b10ef60fa872fb2696f7ba99b609d1f9d21096a77e741a347",
+      "forge-check-queue": "sha256:fc1838ff32b941cef459c299b6967e42a2d73670f33acaa91e78c4594c94604f",
+      "forge-check-proxy": "sha256:7d33ccac27940c3faa7cda87d7b76dc4437565233bbd8f2b8489ed82fb719ab7",
+      "forge-check-migrate": "sha256:48d5669b712d35e6d087d47fbbcced420c73ee62827f299c9f392565de9dfeae",
+      "forge-check-exporter": "sha256:fa54ad94c73707df8c0c8866fc2867ea2bf9a9807e51d84cc9022e743639114a",
+      "forge-check-journey": "sha256:ecbed9e026e52f890341ec6144e0d0caa78f7fcdfda992406853d205a31f8b8c"
+    },
+    "summary": "6 runtime targets, browser launched"
+  }
+}

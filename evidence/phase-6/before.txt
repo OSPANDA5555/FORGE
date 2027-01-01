@@ -1,0 +1,21 @@
+2026-12-31T08:25:18.314Z Chrome /studio
+CSP absent
+x-content-type-options nosniff
+x-frame-options DENY
+referrer-policy no-referrer
+Without JavaScript, form method GET (HTML default) password input disabled false
+New registration 201 same account 409 identical status and body false
+PASS memory-only sign-in, empty local/session storage and cookies, logout and reload
+GET /api/auth/me 200
+GET /api/credits/balance 200
+GET /api/credits/history 200
+GET /api/generation-cost 200
+GET /api/jobs 200
+GET /health 200
+GET /status.js 200
+GET /studio 200
+GET /studio.js 200
+GET /style.css 200
+POST /api/auth/login 200
+POST /api/auth/register 201
+PASS same origin, served assets match source, sampled exposure checks

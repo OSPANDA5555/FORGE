@@ -1,0 +1,22 @@
+Snapshot accounts|balance|reserved|jobs|ledger|outbox 6|570|0|3|12|3
+ Container forge-rehearsal4-app-1 Restarting 
+ Container forge-rehearsal4-app-1 Started 
+readiness 200 liveness 200
+PASS API restart 6|570|0|3|12|3
+ Container forge-rehearsal4-redis-1 Stopping 
+ Container forge-rehearsal4-redis-1 Stopped 
+redis stopped
+readiness 200 liveness 200
+ Container forge-rehearsal4-redis-1 Starting 
+ Container forge-rehearsal4-redis-1 Started 
+readiness 200 liveness 200
+PASS redis restarted
+ Container forge-rehearsal4-db-1 Stopping 
+ Container forge-rehearsal4-db-1 Stopped 
+db stopped
+readiness 503 liveness 200
+ Container forge-rehearsal4-db-1 Starting 
+ Container forge-rehearsal4-db-1 Started 
+readiness 200 liveness 200
+PASS db restarted
+PASS persistent records 6|570|0|3|12|3

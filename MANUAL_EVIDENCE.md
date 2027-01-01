@@ -1,0 +1,9 @@
+# Candidate verification and publication
+
+No hosted run or public URL is claimed. This repository had no commit or remote at the local audit. These steps remain yours.
+
+1. From the project root review `git status --short --ignored` and `git ls-files --cached --others --exclude-standard`. Confirm .env, .local, backups and private archives stay out. Inspect screenshots at full size, especially account fields and browser chrome. Never include credentials or expanded Compose settings.
+2. On the existing demo run `sh scripts/status.sh`, `python3 scripts/infra-check.py` and `python3 scripts/monitoring-check.py`. On a fresh checkout use `sh scripts/setup.sh` first. Open [Studio](http://127.0.0.1:8000/studio) and [Grafana](http://127.0.0.1:3000/d/forge-ops/forge-operational-overview). Verify a fictional job finishes with a single settlement. The [evidence index](evidence/README.md) already links local screenshots.
+3. Run `sh scripts/security-check.sh regression`. After [tool setup](docs/security/devsecops-pipeline.md#local-reproduction) run `sh scripts/security-check.sh repository` and `sh scripts/security-check.sh secrets`. Review the [remaining warnings](docs/security/dependency-audit.md).
+4. Only after deciding to publish, stage reviewed source and evidence. Check `git diff --cached --stat` and `git diff --cached --check`. Review the staged content before creating your commit. Keep the .github directory. Do not upload a working directory containing local secrets.
+5. **Outstanding screenshot** · After authorized GitHub publication open the repository → Actions → FORGE DevSecOps → Run workflow. Choose the submitted branch. Capture the completed summary with commit, run number, gate and individual job outcomes. If it fails, retain the failure and fix or document it. Add a redacted screenshot and run link in evidence/cicd and update the matrix. Confirm evaluator access in a signed-out window if public access is required.

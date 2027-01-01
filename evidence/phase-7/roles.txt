@@ -1,0 +1,29 @@
+now|current_database|current_setting|version_num
+2026-12-31 08:52:25.344163+00|forge|16.15|0004
+datname|owner|datacl
+forge|postgres|{postgres=CTc/postgres,forge_owner=c/postgres,forge_app=c/postgres,forge_worker=c/postgres,forge_dispatch=c/postgres,forge_monitor=c/postgres}
+nspname|owner|nspacl
+information_schema|postgres|{postgres=UC/postgres,=U/postgres}
+pg_catalog|postgres|{postgres=UC/postgres,=U/postgres}
+public|pg_database_owner|{pg_database_owner=UC/pg_database_owner,forge_owner=UC/pg_database_owner,forge_app=U/pg_database_owner,forge_worker=U/pg_database_owner,forge_dispatch=U/pg_database_owner,forge_monitor=U/pg_database_owner}
+rolname|rolcanlogin|rolsuper|rolbypassrls|rolcreaterole|rolcreatedb|rolreplication|memberships
+forge_app|t|f|f|f|f|f|{}
+forge_dispatch|t|f|f|f|f|f|{}
+forge_monitor|t|f|f|f|f|f|{}
+forge_owner|t|f|f|f|f|f|{}
+forge_worker|t|f|f|f|f|f|{}
+postgres|t|t|t|t|t|t|{}
+relname|pg_get_userbyid|relrowsecurity|relforcerowsecurity|relacl
+accounts|forge_owner|t|f|{forge_owner=arwdDxt/forge_owner,forge_app=r/forge_owner}
+alembic_version|forge_owner|f|f|
+jobs|forge_owner|t|f|{forge_owner=arwdDxt/forge_owner}
+ledger|forge_owner|t|f|{forge_owner=arwdDxt/forge_owner,forge_app=r/forge_owner}
+outbox|forge_owner|t|f|
+recovery_activity|forge_owner|f|f|
+users|forge_owner|t|f|
+grantee|table_name|privilege_type|columns
+forge_app|accounts|SELECT|balance, created_at, reserved, user_id
+forge_app|jobs|SELECT|attempt_count, completed_at, cost, created_at, failure, id, prompt, request_id, request_key, result_ref, started_at, status, updated_at, user_id
+forge_app|ledger|SELECT|balance_delta, created_at, id, job_id, kind, reserved_delta, user_id
+forge_app|users|INSERT|email, id, password_hash
+forge_app|users|SELECT|created_at, email, id, role

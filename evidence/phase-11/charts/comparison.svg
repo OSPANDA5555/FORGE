@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" font-family="Arial,sans-serif">
+<rect width="1040" height="490" fill="#f9fbfc"/>
+<text x="38" y="43" font-size="25" fill="#1c364b" text-anchor="start">Workload comparison</text>
+<text x="38" y="72" font-size="15" fill="#1c364b" text-anchor="start">Each pair is scaled independently. Compare bars within a row only.</text>
+<text x="715" y="44" font-size="16" fill="#166491" text-anchor="start">C · baseline</text>
+<text x="858" y="44" font-size="16" fill="#c05218" text-anchor="start">D · comparison</text>
+<text x="38" y="131" font-size="15" fill="#1c364b" text-anchor="start">Completion (s)</text>
+<rect x="255" y="116" width="615.0" height="17" fill="#166491"/>
+<text x="882.0" y="130" font-size="15" fill="#1c364b" text-anchor="start">1,514.62</text>
+<rect x="255" y="138" width="320.6448188797757" height="17" fill="#c05218"/>
+<text x="587.6448188797757" y="152" font-size="15" fill="#1c364b" text-anchor="start">789.68</text>
+<text x="38" y="203" font-size="15" fill="#1c364b" text-anchor="start">Mean wait (s)</text>
+<rect x="255" y="188" width="615.0" height="17" fill="#166491"/>
+<text x="882.0" y="202" font-size="15" fill="#1c364b" text-anchor="start">695.49</text>
+<rect x="255" y="210" width="291.8916001658984" height="17" fill="#c05218"/>
+<text x="558.8916001658984" y="224" font-size="15" fill="#1c364b" text-anchor="start">330.10</text>
+<text x="38" y="275" font-size="15" fill="#1c364b" text-anchor="start">Jobs per minute</text>
+<rect x="255" y="260" width="320.6448188797757" height="17" fill="#166491"/>
+<text x="587.6448188797757" y="274" font-size="15" fill="#1c364b" text-anchor="start">1.98</text>
+<rect x="255" y="282" width="615.0" height="17" fill="#c05218"/>
+<text x="882.0" y="296" font-size="15" fill="#1c364b" text-anchor="start">3.80</text>
+<text x="38" y="347" font-size="15" fill="#1c364b" text-anchor="start">First POST p95 (ms)</text>
+<rect x="255" y="332" width="615.0" height="17" fill="#166491"/>
+<text x="882.0" y="346" font-size="15" fill="#1c364b" text-anchor="start">1,181.24</text>
+<rect x="255" y="354" width="305.5599038201284" height="17" fill="#c05218"/>
+<text x="572.5599038201284" y="368" font-size="15" fill="#1c364b" text-anchor="start">586.89</text>
+<text x="38" y="419" font-size="15" fill="#1c364b" text-anchor="start">Peak ready messages</text>
+<rect x="255" y="404" width="615.0" height="17" fill="#166491"/>
+<text x="882.0" y="418" font-size="15" fill="#1c364b" text-anchor="start">48.00</text>
+<rect x="255" y="426" width="589.375" height="17" fill="#c05218"/>
+<text x="856.375" y="440" font-size="15" fill="#1c364b" text-anchor="start">46.00</text>
+</svg>

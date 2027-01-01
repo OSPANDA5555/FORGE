@@ -1,0 +1,30 @@
+relname|pg_get_userbyid|relrowsecurity|relforcerowsecurity|relacl
+accounts|forge_owner|t|f|{forge_owner=arwdDxt/forge_owner,forge_app=r/forge_owner}
+alembic_version|forge_owner|f|f|
+jobs|forge_owner|t|f|{forge_owner=arwdDxt/forge_owner}
+ledger|forge_owner|t|f|{forge_owner=arwdDxt/forge_owner,forge_app=r/forge_owner}
+outbox|forge_owner|t|f|
+recovery_activity|forge_owner|f|f|
+users|forge_owner|t|f|
+tablename|policyname|roles|cmd|qual|with_check
+accounts|own|{forge_app}|ALL|(user_id = app_owner())|(user_id = app_owner())
+jobs|own|{forge_app}|ALL|(user_id = app_owner())|(user_id = app_owner())
+ledger|own|{forge_app}|ALL|(user_id = app_owner())|(user_id = app_owner())
+users|own|{forge_app}|ALL|(id = app_owner())|(id = app_owner())
+oid|pg_get_userbyid|prosecdef|proconfig|proacl
+login_record(text)|forge_owner|t|{search_path=pg_catalog}|{forge_owner=X/forge_owner,forge_app=X/forge_owner}
+take_event()|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_dispatch=X/forge_owner}
+published(uuid,uuid,double precision)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_dispatch=X/forge_owner}
+start_attempt(uuid)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+close_attempt(uuid,uuid,text,double precision,boolean)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner}
+finish_attempt(uuid,uuid,text,double precision)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+recovery_candidates()|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+recover_job_impl(uuid)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner}
+recover_job(uuid)|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+operational_snapshot()|forge_owner|t|{"search_path=pg_catalog, public"}|{forge_owner=X/forge_owner,forge_monitor=X/forge_owner}
+app_owner()|forge_owner|f|{"search_path=pg_catalog, pg_temp"}|{forge_owner=X/forge_owner,forge_app=X/forge_owner}
+provision_account()|forge_owner|t|{"search_path=pg_catalog, public, pg_temp"}|{forge_owner=X/forge_owner}
+reserve_job(text,text,uuid)|forge_owner|t|{"search_path=pg_catalog, public, pg_temp"}|{forge_owner=X/forge_owner,forge_app=X/forge_owner}
+cancel_waiting(uuid)|forge_owner|t|{"search_path=pg_catalog, public, pg_temp"}|{forge_owner=X/forge_owner,forge_worker=X/forge_owner}
+pg_get_userbyid|defaclobjtype|defaclacl
+forge_owner|f|{forge_owner=X/forge_owner}

@@ -1,0 +1,23 @@
+PASS isolated migration tag absent src-b21a9d5bdb1ce948
+PASS verified runtime IDs, monitoring snapshot, Compose files and schema src-b21a9d5bdb1ce948
+PASS migration 0004
+Captured five runtime images and monitoring files src-3e497ac8655d1b27
+deploy src-3e497ac8655d1b27 project forge-rehearsal10restore
+PASS internal readiness via application SQL role
+Serving http://127.0.0.1:18110
+{"timestamp": "2027-01-01T00:22:54.757590+00:00", "action": "deploy", "version": "src-3e497ac8655d1b27", "outcome": "failed", "smoke": "failed"}
+Candidate failed. Restoring verified release src-b21a9d5bdb1ce948
+PASS verified runtime IDs, monitoring snapshot, Compose files and schema src-b21a9d5bdb1ce948
+auto-rollback src-b21a9d5bdb1ce948 project forge-rehearsal10restore
+PASS internal readiness via application SQL role
+Serving http://127.0.0.1:18110
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+PASS auth, initial credits 100, POST /api/generate 202, foreign GET 404
+Job PENDING 0.19 seconds
+Job PROCESSING 2.24 seconds
+Job SUCCEEDED 6.6 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+{"timestamp": "2027-01-01T00:28:01.782856+00:00", "action": "auto-rollback", "version": "src-b21a9d5bdb1ce948", "outcome": "passed", "smoke": "passed"}
+FORGE operation stopped: relative API path missing
+PASS auto-rollback src-b21a9d5bdb1ce948 runtime IDs, studio, mounted rules, schema, DB and original job
+PASS failed deploy returned nonzero after successful recovery

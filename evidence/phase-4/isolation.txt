@@ -1,0 +1,14 @@
+PASS blank, placeholder, low-diversity and reused credentials rejected
+PASS app healthy, PID 1 uid 10001 networks ['database', 'edge'] private 
+PASS proxy healthy, PID 1 uid 101 networks ['edge'] published http://127.0.0.1:8000
+PASS db healthy, PID 1 uid 70 networks ['database'] private 
+PASS worker healthy, PID 1 uid 10001 networks ['broker', 'database'] private 
+PASS dispatcher healthy, PID 1 uid 10001 networks ['broker', 'database'] private 
+PASS redis healthy, PID 1 uid 999 networks ['broker'] private 
+PASS TCP app to db 5432 reachable
+PASS TCP app to redis 6379 blocked
+PASS TCP worker to redis 6379 reachable
+PASS TCP dispatcher to db 5432 reachable
+PASS TCP worker to proxy 8080 blocked
+PASS internal readiness via application SQL role
+PASS relative browser API and no configured secret in image metadata, frontend or sampled logs

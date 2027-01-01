@@ -1,0 +1,11 @@
+deploy src-97f3ac0867d6d2e4 project forge
+PASS migration 0003
+PASS internal readiness via application SQL role
+Serving http://127.0.0.1:8000
+PASS proxy assets, relative API path, liveness, private readiness, body limit
+PASS auth, initial credits 100, POST /api/generate 202, foreign GET 404 0ff842b9-89a3-42b6-ae4d-8786b626e49a
+Job PENDING 0.02 seconds
+Job PROCESSING 2.05 seconds
+Job SUCCEEDED 80.97 seconds
+PASS one settlement, 90 total, 0 reserved, 90 available
+{"timestamp": "2026-12-31T08:29:50.165705+00:00", "action": "deploy", "version": "src-97f3ac0867d6d2e4", "outcome": "passed", "smoke": "passed"}

@@ -1,0 +1,13 @@
+# Local performance environment
+
+The [environment log](../../evidence/phase-11/environment.txt) records identifiers and service caps. Tests ran on 1 January 2027 UTC on a shared macOS 27.0.1 arm64 host with eight logical CPUs and 16 GiB installed memory. Docker Engine 29.10.2 reported eight CPUs and 8,319,705,088 bytes of memory. This is allocation, not guaranteed free memory. Locust 2.49.0 used host Python 3.12.14. The API used Python 3.12.16. PostgreSQL 16.15, Redis 7.4.12 and Celery 5.6.3 ran inside Docker. The repository had no HEAD commit. The Phase 10 source identifier was `src-b21a9d5bdb1ce948`. The test-only files are outside that runtime hash.
+
+The load generator, browser captures, original demo and isolated project shared the machine. The disposable project used separate credentials, volumes and networks. Its proxy, Grafana and Prometheus were available only on IPv4 loopback at ports 18111, 13111 and 19111. Never use that Prometheus override on the main deployment. Local contention, scheduling, monitoring and Docker virtualization affect latency.
+
+## Pre-measurement audit
+
+- One Uvicorn process serves FastAPI. The API and proxy each have one CPU and 512 MiB. Nginx has one worker, 512 connections and a 32 KiB body cap. Keep an eye on connection pressure and authentication CPU during bursts.
+- PostgreSQL has 1.5 CPUs and 768 MiB. SQLAlchemy uses the default synchronous QueuePool per engine with pre-ping, normally five retained plus ten overflow connections. Worker processes have independent engines. Session counts include other service connections. They do not measure pool waits.
+- Two Celery prefork slots share one CPU and 768 MiB. Prefetch is one per slot. Tasks sleep for 30–90 seconds, acknowledge late and have 105/115 second soft/hard limits. A slot stays occupied during sleep. The dispatcher waits 0.5 seconds after an empty poll. Redis uses AOF every second and no eviction. Admission uses a separate ephemeral no-eviction Redis capped at 32 MiB internally.
+- Per-IP Nginx rates in requests per second and burst allowances are login 2/8, registration 1/5, generation 5/20, jobs and credits each 60/100, other 20/40 and assets 100/150. Excess requests return 429. The app limits each verified identity to 12 generation attempts per 30 seconds and five active jobs. Anticipate shared-IP throttling independently of worker throughput.
+- Prometheus scrapes API, state exporter, browser journey and Alertmanager every five seconds and evaluates alerts every five seconds. Grafana refreshes every five seconds. The journey monitor reuses a fixed key. Its initial job must drain before measuring. Some counters and all dashboard panels include that background traffic.
