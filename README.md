@@ -1,5 +1,9 @@
 # FORGE · Secure asynchronous generation
 
+**[Open the interactive Studio preview →](https://ospanda5555.github.io/FORGE/)**
+
+Try a six-second job and watch the credit balance change. The preview runs entirely in your browser without sign-in. For the full API and worker pipeline, [run FORGE locally](#run-locally).
+
 FORGE is a local EDXSO DevSecOps assessment. It demonstrates how to accept work without blocking HTTP, isolate users, account for credits, observe failures and recover a release. A successful job produces a mock reference after a 30–90 second simulation. No media or money changes hands.
 
 **[Submission guide](SUBMISSION.md)** · [Requirements matrix](docs/submission/requirements-matrix.md) · [Evidence](evidence/README.md) · [Fictional postmortem](docs/incident-postmortem.pdf)
