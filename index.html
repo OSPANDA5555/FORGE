@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORGE · Interactive Studio preview</title>
+  <link rel="stylesheet" href="./style.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <script defer src="./preview.js"></script>
+</head>
+<body>
+<header>
+  <strong><span aria-hidden="true">◩</span> FORGE</strong>
+  <span id="status" role="status">Browser preview</span>
+</header>
+<p id="notice" role="alert" hidden></p>
+<main id="welcome">
+  <section>
+    <small>INTERACTIVE DEMO</small>
+    <h1>From text<br>to motion<span>.</span></h1>
+    <p>Try the FORGE video studio. Follow a simulated job from submission to settlement and see how credits are reserved and spent.</p>
+    <div class="actions"><button id="open">Try the studio →</button><a href="https://github.com/OSPANDA5555/FORGE">View on GitHub</a></div>
+    <p class="note">No account needed. This preview runs in your browser and produces no video files.</p>
+  </section>
+  <figure>
+    <svg viewBox="0 0 600 540" role="img" aria-label="Illustration of a sunset over layered mountain ridges">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#413757"/><stop offset=".43" stop-color="#f07552"/>
+          <stop offset=".72" stop-color="#ffd791"/>
+        </linearGradient>
+        <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 0H4" stroke="#15121f" opacity=".17"/>
+        </pattern>
+      </defs>
+      <rect width="600" height="540" fill="url(#sky)"/>
+      <circle cx="344" cy="237" r="121" fill="#ffe29d"/>
+      <path fill="#bd5346" d="M0 204L118 268 171 250 298 317 412 273 462 280 600 191V540H0Z"/>
+      <path fill="#68364a" d="M0 221L98 291 144 294 296 373 401 326 441 326 600 239V540H0Z"/>
+      <path fill="#35263e" d="M0 277L151 354 213 369 354 449 600 320V540H0Z"/>
+      <path fill="#171725" d="M0 375L241 477 420 410 507 386 600 323V540H0Z"/>
+      <rect width="600" height="540" fill="url(#lines)"/>
+      <path fill="none" stroke="#fff" stroke-width="2" d="M28 60V28H60M540 28H572V60M28 480V512H60M540 512H572V480"/>
+    </svg>
+    <figcaption>FIG. 01 &nbsp; / &nbsp; Static illustration</figcaption>
+  </figure>
+</main>
+<article id="dashboard" hidden>
+  <div class="bar">
+    <div><small>DEMO ACCOUNT</small><h2>Studio overview</h2><span id="email">Local simulation · Refresh to reset</span></div>
+    <button id="logout" class="outline">Back to preview</button>
+  </div>
+  <section class="metrics" aria-label="Credit balances">
+    <div>Total credits<b id="balance"></b></div>
+    <div>Reserved<b id="reserved"></b></div>
+    <div>Available<b id="available"></b></div>
+  </section>
+  <form class="panel" id="generate">
+    <small>SIMULATED GENERATION · 6-SECOND PREVIEW</small>
+    <label for="prompt">Describe your scene</label>
+    <textarea id="prompt" placeholder="A moonlit train crossing a mountain pass" required maxlength="2000" rows="3">A moonlit train crossing a mountain pass</textarea>
+    <div class="bar">
+      <span id="cost">10 demo credits per job</span>
+      <button>Generate simulation</button>
+    </div>
+    <p class="note" id="confirmation" role="status"></p>
+  </form>
+  <div class="histories">
+    <section class="panel"><h3>Credit history</h3><ul id="credits"></ul>
+
+    </section>
+    <section class="panel"><h3>Job history</h3><ul id="jobs"></ul>
+
+    </section>
+  </div>
+</article>
+</body>
+</html>
