@@ -1,5 +1,7 @@
 # FORGE · EDXSO submission guide
 
+[Public repository](https://github.com/OSPANDA5555/FORGE) · [Verified GitHub Actions run](https://github.com/OSPANDA5555/FORGE/actions/runs/53141123181)
+
 Start with the [quick start](README.md#run-locally), [seven-task matrix](docs/submission/requirements-matrix.md) and [evidence index](evidence/README.md). All execution evidence is local.
 
 | Task | Implementation | Result to inspect |
@@ -10,7 +12,7 @@ Start with the [quick start](README.md#run-locally), [seven-task matrix](docs/su
 | 4 · Performance | [Headless Locust](load_tests/locustfile.py) | [Report](docs/reports/load-test-report.md) · [50-user comparison](evidence/phase-11/comparison.md) |
 | 5 · Incident | [Fictional postmortem](docs/incident-postmortem.md) | [Three-page PDF](docs/incident-postmortem.pdf) |
 | 6 · Product security | [Agent risk answer](docs/security/ai-agent-risk-assessment.md), [trust boundaries](docs/diagrams/security.png), [assessment](docs/diagrams/assessment.png) | [Findings register](docs/security/findings-register.md) · [Before and after](evidence/security/README.md) |
-| 7 · DevSecOps | [GitHub Actions](.github/workflows/devsecops.yml), [policy](security/ci/policy.py) | [Local scan and test records](evidence/cicd/README.md) · [Hosted evidence pending](MANUAL_EVIDENCE.md) |
+| 7 · DevSecOps | [GitHub Actions](.github/workflows/devsecops.yml), [policy](security/ci/policy.py) | [Local scan and test records](evidence/cicd/README.md) · [Hosted run and screenshot](evidence/cicd/hosted.md) |
 
 **Operations** · [Setup](docs/runbooks/setup.md) · [Deploy](docs/runbooks/deployment.md) · [Rollback](docs/runbooks/rollback.md) · [Incident response](docs/runbooks/security-incident-response.md)
 

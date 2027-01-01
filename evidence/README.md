@@ -77,7 +77,7 @@ Original phase paths preserve dates and provenance. PASS describes the documente
 | 7 | [cicd/repository.json](cicd/repository.json) | Final local check | PASS |
 | 7 | [cicd/static.json](cicd/static.json) | Final local check | PASS |
 | 7 | [cicd/secrets.json](cicd/secrets.json) | Final local check | PASS |
-| 7 | No hosted run | GitHub Actions execution | NOT VERIFIED |
+| 7 | [Hosted run](cicd/hosted.md) · [Screenshot](cicd/github-actions.png) · [Job records](cicd/github-actions.json) | GitHub Actions execution | PASS |
 
 ## Fictional incident
 

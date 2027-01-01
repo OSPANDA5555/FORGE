@@ -10,16 +10,16 @@ Release src-b21a9d5bdb1ce948 remained in place. Docker Desktop was started. The 
 | `sh scripts/status.sh` and `python3 scripts/release.py rollback-check` | Live readiness passed. No switch of the ordinary demo. |
 | `python3 scripts/infra-check.py` and `python3 scripts/monitoring-check.py` | Required isolated services, labelled monitoring signals, dashboard and metric redaction checks passed. |
 | `sh scripts/security-check.sh static` | [Five medium and two low Bandit warnings](../../evidence/cicd/static.json). Review remains visible. |
-| `sh scripts/security-check.sh repository` and `sh scripts/security-check.sh secrets` | See [configuration](../../evidence/cicd/repository.json) and [candidate scan](../../evidence/cicd/secrets.json). No prior Git commits. |
+| `sh scripts/security-check.sh repository` and `sh scripts/security-check.sh secrets` | See [configuration](../../evidence/cicd/repository.json) and [candidate scan](../../evidence/cicd/secrets.json). The local audit preceded the initial commit. |
 
-The [previous image and dependency results](../../evidence/phase-10/remediation/pipeline.txt) apply to the recorded runtime and scanner database. No new external advisory lookup or hosted test was performed. The dependency inventory covers root manifests and monitoring, excluding the separate load generator. The [load test](../reports/load-test-report.md) and [rollback](../../evidence/phase-10/rollback/README.md) records were reused. The hosted gate has no execution evidence.
+The [previous image and dependency results](../../evidence/phase-10/remediation/pipeline.txt) apply to the recorded runtime and scanner database. No new external advisory lookup or hosted test was performed. The dependency inventory covers root manifests and monitoring, excluding the separate load generator. The [load test](../reports/load-test-report.md) and [rollback](../../evidence/phase-10/rollback/README.md) records were reused. The later [hosted run](../../evidence/cicd/hosted.md) passed all seven jobs, including dependency and image checks.
 
 ## Publication review
 
 Candidate paths were inspected for private files, archives, local dependencies, workstation paths and broken Markdown links. Private credentials, backups, ignored reports, rehearsal snapshots and virtual environments stay outside the submission. A thumbnail review of the 96 evidence PNGs showed no obvious real secrets. macOS Vision OCR failed, so small text requires a full-size review by the candidate. Private backup provenance was not re-certified. Do not publish any backup.
 
-- **P0** No confirmed blocking regression in local checks. If a hosted repository URL is required, publication must occur before handoff.
-- **P1** Verify the hosted workflow, review screenshots and perform independent candidate verification. Follow the [manual checklist](../../MANUAL_EVIDENCE.md).
-- **P2** Repeat paired benchmarks and assess warning dispositions before relying on a production profile.
+- **P0** No confirmed blocker. [Public repository](https://github.com/OSPANDA5555/FORGE) and hosted evidence are available.
+- **P1** Independent candidate review remains pending. Follow the [checklist](../../MANUAL_EVIDENCE.md).
+- **P2** Review the static warnings and repeat performance tests before wider use.
 
-The release is a local simulation. There is no public deployment, external pager, hosted CI proof or claim of production certification.
+The application remains a local simulation. There is no external pager or production certification.

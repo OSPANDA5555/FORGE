@@ -81,3 +81,7 @@ OpenAI Codex reviewed the repository, existing tests and historical evidence. It
 Generated explanations can misinterpret scope. Scanner snapshots age, synthetic measurements do not establish real capacity, and local evidence cannot establish hosted CI status. Proposed incident actions are not records of work by the candidate or a production team. Independent candidate review remains pending. Use the [verification checklist](../MANUAL_EVIDENCE.md) and record only checks actually performed.
 
 Final local verification included 96 automated tests plus distributed and edge suites, live monitoring and a controlled recovery drill. The evidence reuses dated dependency, image, rollback and load-test records. Screenshot thumbnails were reviewed after OCR failed. AI assistance does not substitute for the candidate's final visual and repository review.
+
+## Public submission
+
+At the candidate's request Codex prepared and published the reviewed repository, checked the remote tree against the local files, monitored GitHub Actions, captured the public workflow page and saved selected job results. The first complete hosted workflow passed without policy changes. Independent candidate review remains separate.

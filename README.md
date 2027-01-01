@@ -56,7 +56,7 @@ python3 scripts/infra-check.py
 python3 scripts/monitoring-check.py
 ```
 
-The regression command creates temporary test stacks. The [workflow](.github/workflows/devsecops.yml) checks repository policy, secrets, dependencies, static analysis, tests and images before the final gate. Follow [tool installation and local execution](docs/security/devsecops-pipeline.md#local-reproduction). Local checks have evidence. Hosted execution remains unverified. Promotion is manual.
+The regression command creates temporary test stacks. The [workflow](.github/workflows/devsecops.yml) checks repository policy, secrets, dependencies, static analysis, tests and images before the final gate. Follow [tool installation and local execution](docs/security/devsecops-pipeline.md#local-reproduction). [Hosted run #1](evidence/cicd/hosted.md) passed all seven jobs. Promotion is manual.
 
 ## Deploy and recover
 
@@ -64,4 +64,4 @@ Use [deployment](docs/runbooks/deployment.md) for backup and `sh scripts/deploy.
 
 ## Known limitations
 
-Single-host HTTP, trusted local administrators, mock results, manual reconciliation and no external pager. RLS relies on trusted identity setup. Authorized users can copy visible data. One performance comparison cannot predict rendering capacity. Historical vulnerability scans reflect their recorded advisory databases. Read [AI assistance and independent review](docs/ai-usage.md).
+Single-host HTTP, trusted local administrators, mock results, manual reconciliation and no external pager. RLS relies on trusted identity setup. Authorized users can copy visible data. One performance comparison cannot predict rendering capacity. Scanner results are point-in-time observations. Seven Bandit warnings remain. Read [AI assistance and independent review](docs/ai-usage.md).

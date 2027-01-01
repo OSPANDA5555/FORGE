@@ -386,3 +386,12 @@ The [curated index](README.md) identifies verified claims. Archive status here r
 | 1 | [pytest.txt](pytest.txt) | Earlier test output | NOT VERIFIED individually |
 | 6 | [security-checks.png](security-checks.png) | Earlier security checks | NOT VERIFIED individually |
 | 6 | [security-excerpt.txt](security-excerpt.txt) | Restricted access transcript | NOT VERIFIED individually |
+
+## Hosted execution
+
+| Task | File | Description | Verification |
+|---|---|---|---|
+| 7 | [hosted.md](cicd/hosted.md) | GitHub run summary | PASS |
+| 7 | [github-actions.json](cicd/github-actions.json) | Run and step metadata | PASS |
+| 7 | [github-actions.png](cicd/github-actions.png) | Signed-out GitHub screenshot | PASS |
+| 7 | [hosted-excerpts.txt](cicd/hosted-excerpts.txt) | Selected runner logs | PASS |
