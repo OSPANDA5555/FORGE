@@ -1,8 +1,10 @@
 # FORGE · EDXSO submission guide
 
-[Public repository](https://github.com/OSPANDA5555/FORGE) · [Verified GitHub Actions run](https://github.com/OSPANDA5555/FORGE/actions/runs/53141123181)
+[Public repository](https://github.com/OSPANDA5555/FORGE) · [Interactive Studio preview](https://ospanda5555.github.io/FORGE/) · [Verified GitHub Actions run #4](https://github.com/OSPANDA5555/FORGE/actions/runs/53166664649)
 
-Start with the [quick start](README.md#run-locally), [seven-task matrix](docs/submission/requirements-matrix.md) and [evidence index](evidence/README.md). All execution evidence is local.
+Try a simulated job in the browser without signing in. To exercise the API, database and workers, follow the [local quick start](README.md#run-locally).
+
+Use the [seven-task matrix](docs/submission/requirements-matrix.md) and [evidence index](evidence/README.md) to review local tests and hosted GitHub Actions results.
 
 | Task | Implementation | Result to inspect |
 |---|---|---|
